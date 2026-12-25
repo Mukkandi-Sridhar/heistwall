@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{mathptmx}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{graphicx,array,booktabs,enumitem,titlesec,microtype,caption}
+\usepackage{float}\usepackage[hidelinks]{hyperref}
+\titleformat{\section}{\large\bfseries}{\thesection}{.6em}{}
+\titlespacing*{\section}{0pt}{13pt plus 2pt}{5pt}
+\setlist{nosep,leftmargin=1.4em}\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{document}
+{\LARGE\bfseries When the Bank Is the Thief's\par}\vspace{3pt}
+{\large Measuring and building a limit on theft from inside a bank, using evidence the bank cannot forge\par}\vspace{6pt}
+Research proposal, 18 months \hfill Mukkandi Sridhar, 25 December 2026
+
+\section*{Summary}
+In February 2026 thieves wrote false balances into four accounts at a cooperative bank in Bhavnagar, India. Over one weekend Rs 7.34 crore left as ordinary, correctly formed transfers~\cite{b1,b2}. The payment network had no way to know that the money did not exist, because the only party it could ask was the bank.
+
+We have designed a gate for the payment network, called HeistWall. It lets a payment go at once if two outsiders can vouch for it: the customer, by a signature with a key registered outside the bank, and the network, which saw the money arrive. Everything else shares one small allowance. We have proved the most a thief can take, shown that no gate with the same evidence can do much better while serving everyone on time, and built and tested the software. In simulation the loss falls 1.84 times when half the money can be vouched for, and 6.8 times at 90 percent. A second rule limits how much unvouched money each receiver may get. If the thief has 127 receiving accounts, the number reported in Bhavnagar, the loss at 50 percent falls to 4.4 hours of the bank's normal flow, against 52.3 for a plain limit.
+
+\textbf{All of that rests on two numbers nobody knows: how much of a real bank's money could be vouched for, and how many receiving accounts a thief can get.} Below about a third, the idea is not worth using. This project measures both, tests the design on real payment histories, and works on the two weak points we found ourselves: who receives the money, and who registers the keys. Each stage has a result, fixed now, that would make us stop.
+
+\section{The problem}
+The thefts in Table~\ref{t:cases} used different methods and share one shape. A statement that only the bank could make was false, and nobody outside could tell.
+\begin{table}[H]\centering\small\caption{Reported thefts where valid-looking payments came from inside.}\label{t:cases}
+\begin{tabular}{@{}L{.24\linewidth}L{.36\linewidth}L{.32\linewidth}@{}}\toprule
+Case & False statement & Reported size\\\midrule
+Cosmos, India, 2018~\cite{cosmos} & ``The bank approved this'' & Rs 94.4 crore\\
+Ballari, India, 2025~\cite{ballari} & ``The customer chose this account'' & Rs 2.34 crore\\
+C\&M, Brazil, 2025~\cite{cm} & ``This bank ordered this'' & disputed; estimates from 80 million US dollars\\
+Bhavnagar, India, 2026~\cite{b1} & ``This money exists'' & Rs 7.34 crore\\\bottomrule
+\end{tabular}\end{table}
+
+Today's defences each miss something. Checks inside the bank are run by the thief. Bank signatures prove who holds the key, not that the payment is real. Reconciliation comes a day later. A limit on all outflow works, but it treats a stolen payment and a salary the same, so it is either loose or it stops honest customers. Brazil capped payments at R\$15,000 for institutions connected through providers after its 2025 theft~\cite{brazil}, which shows both the demand for a remedy and the bluntness of the one at hand.
+
+This is not the most common payment fraud. In India most reported loss comes from customers tricked into paying~\cite{rbi}, and this project does not address that. It addresses a rarer event that can close a bank.
+
+\section{What we already have}
+\begin{itemize}
+\item \textbf{A bound.} A thief who controls any number of banks nets at most their own money, plus the allowance, plus its refill. A solver checked every rule for all amounts. A search of 26,286 states in a small world found no violation and reached the bound exactly.
+\item \textbf{A floor.} If stolen payments look like those of customers without evidence, a gate that serves these customers on time must risk as much as they send. At 50 percent vouched, our guarantee is about 2 percent above this floor. So better evidence matters more than a cleverer limit, and this shapes the whole plan.
+\item \textbf{A second bound.} A hostile bank can invent senders, not accounts at other banks. With a limit per receiver the thief nets at most the sum of the limits of the receivers they control. The best rival with the same rule loses 1.44 times more than we do at 50 percent vouched and 2.3 times at 90, with 127 receivers. The rule fails against a thief who can cash out through approved billers, or who holds thousands of accounts.
+\item \textbf{Software and tests.} An open library, a simulator that made the same decision on 1,548,175 releases, six tuned rival methods and 55 thief strategies.
+\item \textbf{A record of failure.} Two of our first eight tests fixed in advance failed, and six of the 16 for the receiver rule. Nine attacks broke the first design and a second review found six more faults in the code. All are repaired and published with the work.
+\end{itemize}
+\begin{figure}[H]\centering\includegraphics[width=.5\linewidth]{share.pdf}
+\caption{Loss in a simulated two-day theft against the worst of 55 strategies. All traffic is invented. This project replaces the horizontal axis with a measured value.}\end{figure}
+
+\textbf{What is new, and what is not.} Limits, signatures and matching money out to money in all exist. The closest work, by Cui, Zhu and Tang~\cite{rbwa}, demands consent and balance evidence for Bitcoin withdrawals and caps the total. There, missing evidence refuses the payment. We found no published system in which evidence decides \emph{what is limited}, so that people without evidence are still served. We may have missed one, and stage 1 includes a systematic search.
+
+\section{Questions, and what would prove us wrong}
+\begin{table}[t]\centering\small\caption{Questions, expectations and stopping rules.}\label{t:q}
+\begin{tabular}{@{}lL{.36\linewidth}L{.24\linewidth}L{.26\linewidth}@{}}\toprule
+& Question & We expect & We stop or change if\\\midrule
+Q1 & What share of a real bank's outgoing money did the network see arrive? & At least 50 percent at half of the banks measured & under 35 percent at most of them: we publish that and recommend a plain limit\\\addlinespace
+Q2 & Does the simulated gain hold on real payment histories? & Loss within 20 percent of the rule ``plain limit times unvouched share'' & it does not: the simulator is wrong and we say so\\\addlinespace
+Q3 & How many receiving accounts can a thief get, and does a limit per receiver survive a patient one? & Fewer than 300 accounts in most known cases; at least a quarter less loss when the thief prepared for six months & thieves reach thousands, or the gain disappears once they prepare\\\addlinespace
+Q4 & Can keys be registered so that a hostile bank's false keys are noticed in time? & 95 percent of customers whose key was replaced object within the seven-day wait & they do not: the wait, or the registrar, must change\\\bottomrule
+\end{tabular}\end{table}
+Table~\ref{t:q} lists four questions. The thresholds are our judgement. They will be registered publicly before any data is seen, and not moved.
+
+\section{Work plan}
+\textbf{Stage 1. Measure (months 1 to 5).} Partners run our open tool on their own computers. It reads time, a scrambled account code, direction and amount, and prints totals only. It needs at least twelve weeks of history. We aim for five institutions, of which at least two are small cooperative banks, in at least two countries. We also ask partners how many customers could realistically hold a key outside the bank. \emph{Result: the first published figures for the funded share, whatever they are.}
+
+\textbf{Stage 2. Replay (months 4 to 9).} At one or two partners, and inside their systems, the gate runs over past payments and records what it would have done. We insert simulated thefts into the copy, never into live systems. We measure loss, delay to honest customers, and who waits, by age of account and size of customer, because a control that mainly delays poorer or cash-based customers would be a failure even if the loss falls. \emph{Result: a test of the simulator, and settings for small banks.}
+
+\textbf{Stage 3. Better evidence (months 7 to 13).} We count the receiving accounts in past cases, from police and network records. To the limit per receiver we add what the network knows, such as the age of the account and earlier payments from the same payer. The thief gets to prepare for months, open accounts and age them. We look for a new floor for this richer evidence, not only a better score. \emph{Result: a second paper, positive or negative.}
+
+\textbf{Stage 4. The place trust moves to (months 7 to 15).} HeistWall does not remove trust. It moves it to whoever registers customer keys. We compare designs (network app, government identity, two registrars that must agree, a public log of key changes) by how many false keys a hostile bank can plant before someone notices. A study with volunteers and test accounts measures whether people react to a key-change notice.
+
+\textbf{Stage 5. Shadow run and open review (months 12 to 18).} The gate runs beside a live or test network, records decisions and blocks nothing. An independent team is paid to break it. \emph{Result: a public report, a version 1.0, and a recommendation to use it or not.}
+
+\begin{table}[H]\centering\small\caption{Decision points.}
+\begin{tabular}{@{}lL{.78\linewidth}@{}}\toprule
+Month & Decision\\\midrule
+5 & Go on to the replay only if Q1 is met at two or more institutions. Otherwise publish and end, or move to networks where the share is higher\\
+9 & Correct the simulator, or stop using it for claims, depending on Q2\\
+15 & Start the shadow run only with a key registration design that met Q4\\\bottomrule
+\end{tabular}\end{table}
+
+\section{Data, ethics and safety}
+\begin{itemize}
+\item \textbf{Customer data stays where it is.} Partners run the tools. We receive totals, reviewed by the partner before release. No raw records, account codes or names leave the institution.
+\item \textbf{No attack on a real system.} Thieves in our work are abstract: who a payment names, how big it is and when. We release no code against real banks. Weaknesses found in a real system go privately to its owner and the national CERT first.
+\item \textbf{People.} The key-notice study needs approval by an ethics board and informed consent. No participant's own money or account is used.
+\item \textbf{Law.} Each partner's legal team confirms the basis for processing before stage 1, under India's Digital Personal Data Protection Act, the GDPR or the local equivalent. The project does not give legal advice and has not yet had any.
+\item \textbf{Use of AI.} AI tools did much of the work so far and this is disclosed. A person checks every claim, reference and result before publication.
+\end{itemize}
+
+\section{People and resources}
+\begin{table}[H]\centering\small\caption{Planned effort. Costs follow the host's own rates and are not estimated here.}
+\begin{tabular}{@{}L{.40\linewidth}rL{.42\linewidth}@{}}\toprule
+Role & Person-months & For\\\midrule
+Lead researcher (Mukkandi Sridhar) & 18 & all stages\\
+Security or cryptography adviser & 3 & proofs, stages 3 and 4. \emph{To be recruited}\\
+Payments engineer & 9 & stages 2 and 5. \emph{To be recruited}\\
+Human-factors researcher & 4 & key-notice study. \emph{To be recruited}\\
+Partner staff, per institution & 0.5 & running the tool in stage 1\\\midrule
+Other & & independent security review, volunteers' compensation, computing (one ordinary server), legal advice\\\bottomrule
+\end{tabular}\end{table}
+The project has no institutional host, adviser or data partner yet. Finding them is the purpose of this document.
+
+\section{Risks}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{.36\linewidth}L{.56\linewidth}@{}}\toprule
+Risk & Answer\\\midrule
+No bank shares even totals & Ask networks, regulators and payment companies as well; the tool needs no data transfer, which removes the usual objection\\\addlinespace
+Partners are not typical banks & Report each separately, name the kind of bank, claim nothing about the rest\\\addlinespace
+The gate itself is attacked, or fails & It is small and separate; stage 5 pays people to break it; shadow mode blocks nothing\\\addlinespace
+It sees who pays whom & A privacy review before stage 5; the gate runs where this is already visible\\\addlinespace
+Someone publishes the same idea first & The measurements and the replay are useful whoever designed the gate\\\bottomrule
+\end{tabular}\end{table}
+
+\section{What the world gets}
+The first public figures on how much bank money outsiders could vouch for. An open, tested gate and measuring tool under the Apache 2.0 licence. At least two papers, including negative results. Guidance for small banks and regulators, who today can choose only between a blunt cap and none. The method is not tied to India: it needs a network that sees arrivals for each account, can check a customer's signature and can hold a payment for a while.
+
+\newpage
+\section*{One page for a data partner}
+\textbf{What we ask.} One member of staff, about two weeks of part-time work, and one number.
+
+\begin{enumerate}
+\item Export at least twelve weeks of payments to and from \emph{other} banks: time, scrambled account code, direction, amount. Leave out names. Leave out cash, loans and transfers inside the bank.
+\item Run the open tool on your own computer, with no connection to us:\\[3pt] \texttt{python -m heistwall.measure payments.csv}
+\item Look at the result. It is a few totals:\\[3pt]
+\texttt{payments counted / money sent / funded share}
+\item If your management and legal team agree, send us the percentage. The amounts are not needed.
+\end{enumerate}
+
+\textbf{What you get.} An estimate of how much a limit based on evidence could cut your loss if thieves took over your systems, compared with a plain limit. A private report. Named credit or full anonymity, as you prefer.
+
+\textbf{What we never ask for.} Customer names, account numbers, raw payments, passwords, or access to any system.
+
+\textbf{How to read your result.}
+\begin{center}\small\begin{tabular}{@{}lL{.68\linewidth}@{}}\toprule
+Funded share & Meaning, from our simulation\\\midrule
+Under 35\% & A plain limit on outflow is simpler and about as good. Use one\\
+35 to 60\% & Evidence could cut the worst loss about 1.5 to 2 times, if customers hold keys\\
+Above 75\% & More than 3 times, if customers hold keys\\\bottomrule
+\end{tabular}\end{center}
+The funded share is the best case, as if every customer held a key outside the bank. The true figure is lower. Whatever the result, a bank should also limit each account, which stops simple thieves better than HeistWall does.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
+\bibitem{b1} Vibes of India. Bhavnagar District Cooperative Bank: Rs 7.34 crore cyber heist, six arrested. July 2026.
+\bibitem{b2} DeshGujarat. Bhavnagar District Cooperative Bank suspends operations after Rs 7 crore cyber fraud. 11 March 2026.
+\bibitem{cosmos} Insurance Journal. Report on the theft at Cosmos Bank. 15 August 2018.
+\bibitem{ballari} News Karnataka. Cyber attack steals Rs 2.34 crore from Karnataka bank via RTGS/NEFT vulnerability. 24 January 2025.
+\bibitem{cm} LACNIC Blog. The perfect storm: the largest cyberattack on Brazil's financial system. 2025.
+\bibitem{brazil} Mattos Filho. Central Bank of Brazil limits on Pix and TED (BCB Resolutions 496 and 497). 2025.
+\bibitem{rbi} Reserve Bank of India. Exploring safeguards in digital payments to curb frauds. Discussion paper, 9 April 2026.
+\bibitem{rbwa} J. Cui, R. Zhu and H. Tang. Release-bound withdrawal authorization for Bitcoin custody. arXiv:2611.25231, 2026.
+\end{thebibliography}
+\end{document}

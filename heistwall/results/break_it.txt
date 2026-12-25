@@ -1,0 +1,51 @@
+noticed - reversible money counts at once
+noticed - inside transfer creates money
+noticed - no wait after a key change
+noticed - vouched money is not used up
+noticed - moving old money makes it new
+noticed - old money never goes out of date
+noticed - no limit on requests
+noticed - closed requests still count
+noticed - unsigned payments count as vouched
+noticed - allowance is not charged
+noticed - new key keeps old money
+noticed - large payments skip approval
+noticed - one lane for all
+noticed - accounts do not take turns
+noticed - a refusal is ignored
+noticed - stolen-key orders survive
+noticed - repeats are accepted
+noticed - anyone can approve
+noticed - fake accounts bury the approver
+noticed - money gets younger while it waits
+noticed - expired orders accepted
+noticed - receiver is not credited in full
+noticed - allowance overfills
+noticed - refill counted twice
+noticed - time may run backwards
+noticed - anyone can raise the refill
+noticed - refill can be trained for ever
+noticed - changed journal accepted
+noticed - refill grows too fast
+noticed - rounding loses money
+noticed - a receiver's limit is never used up
+noticed - a receiver's limit overfills
+noticed - a new limit starts full
+noticed - a receiver's limit refills twice as fast
+noticed - a waiting payment is looked at too late
+noticed - used receiver money is given back
+noticed - unused receiver money is lost
+noticed - a small payment pushes in at the receiver
+noticed - a payment leaves with more than it held
+noticed - a lowered limit leaves payments stuck
+noticed - an old receiver approval works again
+noticed - half-written line kept
+noticed - refill changes are forgotten at restart
+noticed - a receiver's own limit is forgotten at restart
+noticed - writing goes on after a failed write
+noticed - receivers are not served oldest first
+noticed - the bank sets its thieves' limits
+noticed - 7 and "7" pay twice
+noticed - fields can slide
+noticed - destination not signed
+50 of 50 noticed

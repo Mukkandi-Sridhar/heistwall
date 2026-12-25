@@ -1,0 +1,182 @@
+{
+ "1 Vouched-free, unvouched-metered exits": {
+  "scores": [
+   4,
+   4,
+   4,
+   5,
+   5
+  ],
+  "mean": 4.4,
+  "out": false,
+  "first_when_shaken": 0.682
+ },
+ "2 Exit only what was seen arriving": {
+  "scores": [
+   2,
+   2,
+   3,
+   5,
+   4
+  ],
+  "mean": 3.2,
+  "out": true,
+  "first_when_shaken": 0.0
+ },
+ "3 Every payment needs a customer key": {
+  "scores": [
+   1,
+   2,
+   2,
+   4,
+   3
+  ],
+  "mean": 2.4,
+  "out": false,
+  "first_when_shaken": 0.0
+ },
+ "4 Two-party stamp on every source of money": {
+  "scores": [
+   3,
+   2,
+   4,
+   4,
+   4
+  ],
+  "mean": 3.4,
+  "out": false,
+  "first_when_shaken": 0.066
+ },
+ "5 Age money before it may leave": {
+  "scores": [
+   3,
+   3,
+   3,
+   5,
+   3
+  ],
+  "mean": 3.4,
+  "out": true,
+  "first_when_shaken": 0.0
+ },
+ "6 Random call-back to the payer, chosen by the rail": {
+  "scores": [
+   3,
+   3,
+   3,
+   4,
+   3
+  ],
+  "mean": 3.2,
+  "out": false,
+  "first_when_shaken": 0.018
+ },
+ "7 Receiving banks share a live 'who sent me this' tally": {
+  "scores": [
+   3,
+   3,
+   3,
+   4,
+   3
+  ],
+  "mean": 3.2,
+  "out": false,
+  "first_when_shaken": 0.02
+ },
+ "8 Second core ledger, independently built, votes": {
+  "scores": [
+   2,
+   1,
+   4,
+   3,
+   3
+  ],
+  "mean": 2.6,
+  "out": false,
+  "first_when_shaken": 0.003
+ },
+ "9 Decoy accounts that no honest payment touches": {
+  "scores": [
+   2,
+   4,
+   2,
+   3,
+   2
+  ],
+  "mean": 2.6,
+  "out": true,
+  "first_when_shaken": 0.0
+ },
+ "10 Provider needs k of n banks to sign for each other": {
+  "scores": [
+   2,
+   2,
+   3,
+   4,
+   3
+  ],
+  "mean": 2.8,
+  "out": false,
+  "first_when_shaken": 0.002
+ },
+ "11 Smallest-cut isolation instead of cutting a whole bank": {
+  "scores": [
+   3,
+   3,
+   4,
+   4,
+   4
+  ],
+  "mean": 3.6,
+  "out": false,
+  "first_when_shaken": 0.089
+ },
+ "12 Agent must show which user request caused each action": {
+  "scores": [
+   2,
+   3,
+   3,
+   2,
+   4
+  ],
+  "mean": 2.8,
+  "out": false,
+  "first_when_shaken": 0.007
+ },
+ "13 Per-record access must match a customer event (partner APIs)": {
+  "scores": [
+   3,
+   4,
+   3,
+   4,
+   4
+  ],
+  "mean": 3.6,
+  "out": false,
+  "first_when_shaken": 0.105
+ },
+ "14 Language model reads payments and flags odd ones": {
+  "scores": [
+   1,
+   3,
+   1,
+   2,
+   1
+  ],
+  "mean": 1.6,
+  "out": true,
+  "first_when_shaken": 0.0
+ },
+ "15 One-hour delay plus alert to the payer": {
+  "scores": [
+   1,
+   5,
+   1,
+   4,
+   1
+  ],
+  "mean": 2.4,
+  "out": false,
+  "first_when_shaken": 0.008
+ }
+}

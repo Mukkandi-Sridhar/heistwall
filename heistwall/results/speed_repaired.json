@@ -1,0 +1,37 @@
+{
+ "python": "3.13.18",
+ "payments": 20000,
+ "signed_share": 0.8,
+ "memory only": {
+  "accounts": 100000,
+  "median_ms": 0.141,
+  "p99_ms": 0.204,
+  "max_ms": 5.65,
+  "per_second": 8076
+ },
+ "memory only, small": {
+  "accounts": 1000,
+  "median_ms": 0.139,
+  "p99_ms": 0.197,
+  "max_ms": 1.6,
+  "per_second": 8284
+ },
+ "journal, no disk sync": {
+  "accounts": 100000,
+  "median_ms": 0.16,
+  "p99_ms": 0.216,
+  "max_ms": 5.91,
+  "per_second": 7023,
+  "restart_seconds": 4.9,
+  "same_state_after_restart": true,
+  "journal_mb": 39.2,
+  "inputs": 220001
+ },
+ "journal, every payment synced to disk": {
+  "accounts": 100000,
+  "median_ms": 0.301,
+  "p99_ms": 0.537,
+  "max_ms": 22.85,
+  "per_second": 3264
+ }
+}

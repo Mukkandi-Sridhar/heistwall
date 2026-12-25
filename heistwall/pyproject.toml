@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "heistwall"
+version = "0.1.0"
+description = "Limiting how much a hacked bank can lose: vouched-for money moves freely, the rest shares one small allowance"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Mukkandi Sridhar" }]
+keywords = ["payments", "rate limiting", "security", "fraud containment"]
+requires-python = ">=3.10"
+dependencies = ["cryptography>=41"]
+
+[project.optional-dependencies]
+dev = ["pytest", "hypothesis", "z3-solver", "numpy", "matplotlib"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

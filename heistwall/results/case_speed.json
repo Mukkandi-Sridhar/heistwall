@@ -1,0 +1,18 @@
+{
+ "cosmos_2018": {
+  "loss": 80.5,
+  "transactions": 14849,
+  "hours": 2.0,
+  "avg_rs": 54212,
+  "rs_crore_per_min": 0.67
+ },
+ "bhavnagar_2026": {
+  "loss": 7.3491682,
+  "transactions": 1170,
+  "mule_accounts": 127,
+  "avg_rs": 62813,
+  "frozen": 2.04,
+  "frozen_share": 0.278
+ },
+ "note": "Cosmos: 'just over two hours', so the per-minute rate is an upper estimate. Average hides spread."
+}

@@ -1,0 +1,26 @@
+{
+ "note": "averages over a press-reported 3-day window; real flow was surely uneven",
+ "bank_filing_100m": {
+  "eur_m_per_hour": 1.39,
+  "lost_before_response_eur_m": {
+   "1min": 0.023,
+   "13min": 0.301,
+   "60min": 1.389,
+   "240min": 5.556
+  }
+ },
+ "prosecutor_unconfirmed_220m": {
+  "eur_m_per_hour": 3.06,
+  "lost_before_response_eur_m": {
+   "1min": 0.051,
+   "13min": 0.662,
+   "60min": 3.056,
+   "240min": 12.222
+  }
+ },
+ "crowdstrike": {
+  "sep_to_nov_factor": 10.88,
+  "doubling_days_if_exponential": 17.7,
+  "caution": "three points from one vendor; descriptive only"
+ }
+}

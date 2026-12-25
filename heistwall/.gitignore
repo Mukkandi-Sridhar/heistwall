@@ -1,0 +1,9 @@
+.venv/
+.DS_Store
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.hypothesis/
+build/
+dist/
+results/bench_smoke.*

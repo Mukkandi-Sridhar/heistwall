@@ -1,0 +1,9 @@
+{
+ "python": "3.13.18",
+ "payments": 20000,
+ "signed_share": 0.8,
+ "median_ms": 0.139,
+ "p99_ms": 0.19,
+ "max_ms": 16.25,
+ "per_second": 8240
+}

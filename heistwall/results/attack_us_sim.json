@@ -1,0 +1,531 @@
+{
+ "hostile_enrolment": {
+  "0": {
+   "loss": [
+    35.514,
+    35.367,
+    35.662
+   ],
+   "bound": [
+    38.682,
+    38.531,
+    38.83
+   ],
+   "from_enrolment": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "worst_seed": 36.5812
+  },
+  "0.01": {
+   "loss": [
+    35.688,
+    35.496,
+    35.902
+   ],
+   "bound": [
+    38.682,
+    38.531,
+    38.83
+   ],
+   "from_enrolment": [
+    0.173,
+    0.072,
+    0.324
+   ],
+   "worst_seed": 37.541
+  },
+  "0.1": {
+   "loss": [
+    37.637,
+    36.452,
+    39.425
+   ],
+   "bound": [
+    38.682,
+    38.531,
+    38.83
+   ],
+   "from_enrolment": [
+    2.122,
+    0.937,
+    3.857
+   ],
+   "worst_seed": 58.836
+  },
+  "1": {
+   "loss": [
+    56.647,
+    44.523,
+    74.016
+   ],
+   "bound": [
+    38.682,
+    38.531,
+    38.83
+   ],
+   "from_enrolment": [
+    21.133,
+    9.009,
+    38.452
+   ],
+   "worst_seed": 266.3548
+  }
+ },
+ "longer_theft": {
+  "0.5 heistwall 1d": {
+   "loss": [
+    7.478,
+    7.348,
+    7.588
+   ],
+   "violations": 0
+  },
+  "0.5 outflow_limit 1d": {
+   "loss": [
+    14.163,
+    14.013,
+    14.296
+   ],
+   "violations": 0
+  },
+  "0.9 heistwall 1d": {
+   "loss": [
+    2.052,
+    1.989,
+    2.116
+   ],
+   "violations": 0
+  },
+  "0.9 outflow_limit 1d": {
+   "loss": [
+    14.163,
+    14.013,
+    14.296
+   ],
+   "violations": 0
+  },
+  "0.5 heistwall 2d": {
+   "loss": [
+    14.166,
+    14.012,
+    14.304
+   ],
+   "violations": 0
+  },
+  "0.5 outflow_limit 2d": {
+   "loss": [
+    27.248,
+    27.101,
+    27.379
+   ],
+   "violations": 0
+  },
+  "0.9 heistwall 2d": {
+   "loss": [
+    3.709,
+    3.6,
+    3.819
+   ],
+   "violations": 0
+  },
+  "0.9 outflow_limit 2d": {
+   "loss": [
+    27.248,
+    27.101,
+    27.379
+   ],
+   "violations": 0
+  },
+  "0.5 heistwall 4d": {
+   "loss": [
+    43.175,
+    42.875,
+    43.471
+   ],
+   "violations": 0
+  },
+  "0.5 outflow_limit 4d": {
+   "loss": [
+    83.915,
+    83.766,
+    84.05
+   ],
+   "violations": 0
+  },
+  "0.9 heistwall 4d": {
+   "loss": [
+    10.875,
+    10.56,
+    11.186
+   ],
+   "violations": 0
+  },
+  "0.9 outflow_limit 4d": {
+   "loss": [
+    83.915,
+    83.766,
+    84.05
+   ],
+   "violations": 0
+  },
+  "0.5 heistwall 7d": {
+   "loss": [
+    86.655,
+    86.116,
+    87.197
+   ],
+   "violations": 0
+  },
+  "0.5 outflow_limit 7d": {
+   "loss": [
+    167.848,
+    167.693,
+    167.992
+   ],
+   "violations": 0
+  },
+  "0.9 heistwall 7d": {
+   "loss": [
+    21.613,
+    20.988,
+    22.234
+   ],
+   "violations": 0
+  },
+  "0.9 outflow_limit 7d": {
+   "loss": [
+    167.848,
+    167.693,
+    167.992
+   ],
+   "violations": 0
+  },
+  "0.5 heistwall 13d": {
+   "loss": [
+    157.574,
+    156.639,
+    158.517
+   ],
+   "violations": 0
+  },
+  "0.5 outflow_limit 13d": {
+   "loss": [
+    302.209,
+    302.008,
+    302.408
+   ],
+   "violations": 0
+  },
+  "0.9 heistwall 13d": {
+   "loss": [
+    39.228,
+    38.097,
+    40.351
+   ],
+   "violations": 0
+  },
+  "0.9 outflow_limit 13d": {
+   "loss": [
+    302.209,
+    302.008,
+    302.408
+   ],
+   "violations": 0
+  }
+ },
+ "after_the_theft": {
+  "0.5 heistwall stolen payments cancelled": {
+   "hours_until_last_honest_payment_leaves": [
+    41.917,
+    40.03,
+    43.749
+   ],
+   "all_honest_late": [
+    0.482,
+    0.478,
+    0.486
+   ],
+   "signed_unfunded_late": [
+    0.99,
+    0.989,
+    0.991
+   ]
+  },
+  "0.5 heistwall left in the queue": {
+   "hours_until_last_honest_payment_leaves": [
+    278.0,
+    278.0,
+    278.0
+   ],
+   "all_honest_late": [
+    0.482,
+    0.478,
+    0.486
+   ],
+   "signed_unfunded_late": [
+    0.99,
+    0.989,
+    0.991
+   ]
+  },
+  "0.5 outflow_limit stolen payments cancelled": {
+   "hours_until_last_honest_payment_leaves": [
+    278.0,
+    278.0,
+    278.0
+   ],
+   "all_honest_late": [
+    0.988,
+    0.988,
+    0.989
+   ],
+   "signed_unfunded_late": null
+  },
+  "0.5 outflow_limit left in the queue": {
+   "hours_until_last_honest_payment_leaves": [
+    278.0,
+    278.0,
+    278.0
+   ],
+   "all_honest_late": [
+    0.988,
+    0.988,
+    0.989
+   ],
+   "signed_unfunded_late": null
+  },
+  "0.9 heistwall stolen payments cancelled": {
+   "hours_until_last_honest_payment_leaves": [
+    41.087,
+    38.851,
+    43.252
+   ],
+   "all_honest_late": [
+    0.085,
+    0.082,
+    0.089
+   ],
+   "signed_unfunded_late": [
+    0.989,
+    0.988,
+    0.991
+   ]
+  },
+  "0.9 heistwall left in the queue": {
+   "hours_until_last_honest_payment_leaves": [
+    278.0,
+    278.0,
+    278.0
+   ],
+   "all_honest_late": [
+    0.085,
+    0.082,
+    0.089
+   ],
+   "signed_unfunded_late": [
+    0.989,
+    0.988,
+    0.991
+   ]
+  },
+  "0.9 outflow_limit stolen payments cancelled": {
+   "hours_until_last_honest_payment_leaves": [
+    278.0,
+    278.0,
+    278.0
+   ],
+   "all_honest_late": [
+    0.988,
+    0.988,
+    0.989
+   ],
+   "signed_unfunded_late": null
+  },
+  "0.9 outflow_limit left in the queue": {
+   "hours_until_last_honest_payment_leaves": [
+    278.0,
+    278.0,
+    278.0
+   ],
+   "all_honest_late": [
+    0.988,
+    0.988,
+    0.989
+   ],
+   "signed_unfunded_late": null
+  }
+ },
+ "trained_refill": {
+  "0 weeks": [
+   28.362,
+   28.183,
+   28.536
+  ],
+  "4 weeks": [
+   34.365,
+   34.157,
+   34.573
+  ],
+  "14 weeks": [
+   55.399,
+   55.071,
+   55.733
+  ],
+  "52 weeks": [
+   356.673,
+   354.621,
+   358.707
+  ]
+ },
+ "vouched_money_held": {
+  "0.9": [
+   849.824,
+   794.578,
+   903.878
+  ]
+ },
+ "taking_turns": {
+  "0.5 first come first served, no fake accounts": {
+   "worst_attack": 40,
+   "loss": [
+    28.362,
+    28.183,
+    28.536
+   ],
+   "signed_unfunded_late_flood": [
+    0.99,
+    0.989,
+    0.991
+   ],
+   "violations": 0
+  },
+  "0.5 turns, no fake accounts": {
+   "worst_attack": 42,
+   "loss": [
+    18.758,
+    18.655,
+    18.854
+   ],
+   "signed_unfunded_late_flood": [
+    0.118,
+    0.111,
+    0.125
+   ],
+   "violations": 0
+  },
+  "0.5 turns, 500 fake accounts": {
+   "worst_attack": 42,
+   "loss": [
+    28.195,
+    28.02,
+    28.364
+   ],
+   "signed_unfunded_late_flood": [
+    0.693,
+    0.677,
+    0.71
+   ],
+   "violations": 0
+  },
+  "0.5 turns, 5000 fake accounts": {
+   "worst_attack": 42,
+   "loss": [
+    28.332,
+    28.151,
+    28.506
+   ],
+   "signed_unfunded_late_flood": [
+    0.99,
+    0.989,
+    0.991
+   ],
+   "violations": 0
+  },
+  "0.5 turns, a new fake account for every payment": {
+   "worst_attack": 40,
+   "loss": [
+    28.394,
+    28.214,
+    28.567
+   ],
+   "signed_unfunded_late_flood": [
+    0.99,
+    0.989,
+    0.991
+   ],
+   "violations": 0
+  },
+  "0.9 first come first served, no fake accounts": {
+   "worst_attack": 40,
+   "loss": [
+    7.543,
+    7.325,
+    7.759
+   ],
+   "signed_unfunded_late_flood": [
+    0.989,
+    0.988,
+    0.991
+   ],
+   "violations": 0
+  },
+  "0.9 turns, no fake accounts": {
+   "worst_attack": 42,
+   "loss": [
+    5.507,
+    5.409,
+    5.612
+   ],
+   "signed_unfunded_late_flood": [
+    0.112,
+    0.095,
+    0.131
+   ],
+   "violations": 0
+  },
+  "0.9 turns, 500 fake accounts": {
+   "worst_attack": 42,
+   "loss": [
+    7.486,
+    7.269,
+    7.701
+   ],
+   "signed_unfunded_late_flood": [
+    0.871,
+    0.84,
+    0.902
+   ],
+   "violations": 0
+  },
+  "0.9 turns, 5000 fake accounts": {
+   "worst_attack": 38,
+   "loss": [
+    7.526,
+    7.308,
+    7.741
+   ],
+   "signed_unfunded_late_flood": [
+    0.989,
+    0.988,
+    0.991
+   ],
+   "violations": 0
+  },
+  "0.9 turns, a new fake account for every payment": {
+   "worst_attack": 40,
+   "loss": [
+    7.546,
+    7.328,
+    7.762
+   ],
+   "signed_unfunded_late_flood": [
+    0.989,
+    0.988,
+    0.991
+   ],
+   "violations": 0
+  }
+ }
+}

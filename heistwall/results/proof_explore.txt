@@ -1,0 +1,5 @@
+correct rules: ('no violation', 5, 5, 7, 693)
+broken: no_debit ('VIOLATION', 4, 3, 3, 1283)
+broken: inside_mints ('VIOLATION', 4, 3, 3, 1999)
+broken: unsigned_counts ('VIOLATION', 4, 3, 2, 274)
+bigger world: ('no violation', 11, 11, 9, 26204) | searched to the end: ('no violation', 11, 11, 40, 26286) complete

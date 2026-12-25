@@ -1,0 +1,38 @@
+{
+ "hours_of_flow_in_window": 58.95,
+ "0": {
+  "floor": 58.9,
+  "guaranteed": 60.5,
+  "measured": 54.2
+ },
+ "0.1": {
+  "floor": 53.1,
+  "guaranteed": 54.5,
+  "measured": 48.4
+ },
+ "0.25": {
+  "floor": 43.9,
+  "guaranteed": 45.3,
+  "measured": 41.5
+ },
+ "0.5": {
+  "floor": 29.4,
+  "guaranteed": 30.0,
+  "measured": 28.4
+ },
+ "0.75": {
+  "floor": 14.6,
+  "guaranteed": 16.3,
+  "measured": 15.9
+ },
+ "0.9": {
+  "floor": 5.7,
+  "guaranteed": 7.8,
+  "measured": 7.7
+ },
+ "0.97": {
+  "floor": 1.5,
+  "guaranteed": 4.1,
+  "measured": 4.1
+ }
+}

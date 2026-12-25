@@ -1,0 +1,50 @@
+{
+ "restart_forgets": {
+  "allowance": 200,
+  "restarts": 4,
+  "stolen": 1000,
+  "broken": true
+ },
+ "arrival_taken_back": {
+  "paid_out_as_vouched": 5000,
+  "can_the_network_undo_an_arrival": false,
+  "broken": true
+ },
+ "old_vouched_money": {
+  "real_balance": 0,
+  "paid_out": 3000,
+  "broken": true
+ },
+ "one_account_floods_signed_lane": {
+  "honest_hours_waiting": 120,
+  "final": "waiting",
+  "broken": true
+ },
+ "same_arrival_twice": {
+  "counted_twice": false,
+  "broken": false
+ },
+ "swap_a_key": {
+  "taken_from_past_money": 0,
+  "broken": false
+ },
+ "swap_a_key_then_payday": {
+  "taken_from_new_money": 500,
+  "status": "released",
+  "broken": true
+ },
+ "flood_the_approver": {
+  "requests_made": 10000,
+  "broken": true
+ },
+ "huge_queue": {
+  "waiting": 49900,
+  "ms_per_submit": 0.0121,
+  "log_lines": 100,
+  "broken": false
+ },
+ "mass_expiry": {
+  "one_tick_ms": 380.9,
+  "broken": true
+ }
+}

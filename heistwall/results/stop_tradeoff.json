@@ -1,0 +1,434 @@
+[
+ {
+  "rate": 1.39,
+  "t_human_h": 1.0,
+  "blocked_m_per_h": 5.0,
+  "harm": 0.01,
+  "scope": 1.0,
+  "breakeven_false_per_attack": 13.67,
+  "breakeven_if_response_time_random": 13.61
+ },
+ {
+  "rate": 1.39,
+  "t_human_h": 1.0,
+  "blocked_m_per_h": 5.0,
+  "harm": 0.01,
+  "scope": 0.1,
+  "breakeven_false_per_attack": 136.68,
+  "breakeven_if_response_time_random": 136.4
+ },
+ {
+  "rate": 1.39,
+  "t_human_h": 1.0,
+  "blocked_m_per_h": 5.0,
+  "harm": 0.01,
+  "scope": 0.01,
+  "breakeven_false_per_attack": 1366.83,
+  "breakeven_if_response_time_random": 1363.0
+ },
+ {
+  "rate": 1.39,
+  "t_human_h": 1.0,
+  "blocked_m_per_h": 5.0,
+  "harm": 0.05,
+  "scope": 1.0,
+  "breakeven_false_per_attack": 2.73,
+  "breakeven_if_response_time_random": 2.73
+ },
+ {
+  "rate": 1.39,
+  "t_human_h": 1.0,
+  "blocked_m_per_h": 5.0,
+  "harm": 0.05,
+  "scope": 0.1,
+  "breakeven_false_per_attack": 27.34,
+  "breakeven_if_response_time_random": 27.39
+ },
+ {
+  "rate": 1.39,
+  "t_human_h": 1.0,
+  "blocked_m_per_h": 5.0,
+  "harm": 0.05,
+  "scope": 0.01,
+  "breakeven_false_per_attack": 273.37,
+  "breakeven_if_response_time_random": 273.76
+ },
+ {
+  "rate": 1.39,
+  "t_human_h": 1.0,
+  "blocked_m_per_h": 50.0,
+  "harm": 0.01,
+  "scope": 1.0,
+  "breakeven_false_per_attack": 1.37,
+  "breakeven_if_response_time_random": 1.37
+ },
+ {
+  "rate": 1.39,
+  "t_human_h": 1.0,
+  "blocked_m_per_h": 50.0,
+  "harm": 0.01,
+  "scope": 0.1,
+  "breakeven_false_per_attack": 13.67,
+  "breakeven_if_response_time_random": 13.68
+ },
+ {
+  "rate": 1.39,
+  "t_human_h": 1.0,
+  "blocked_m_per_h": 50.0,
+  "harm": 0.01,
+  "scope": 0.01,
+  "breakeven_false_per_attack": 136.68,
+  "breakeven_if_response_time_random": 136.89
+ },
+ {
+  "rate": 1.39,
+  "t_human_h": 1.0,
+  "blocked_m_per_h": 50.0,
+  "harm": 0.05,
+  "scope": 1.0,
+  "breakeven_false_per_attack": 0.27,
+  "breakeven_if_response_time_random": 0.27
+ },
+ {
+  "rate": 1.39,
+  "t_human_h": 1.0,
+  "blocked_m_per_h": 50.0,
+  "harm": 0.05,
+  "scope": 0.1,
+  "breakeven_false_per_attack": 2.73,
+  "breakeven_if_response_time_random": 2.73
+ },
+ {
+  "rate": 1.39,
+  "t_human_h": 1.0,
+  "blocked_m_per_h": 50.0,
+  "harm": 0.05,
+  "scope": 0.01,
+  "breakeven_false_per_attack": 27.34,
+  "breakeven_if_response_time_random": 27.37
+ },
+ {
+  "rate": 1.39,
+  "t_human_h": 4.0,
+  "blocked_m_per_h": 5.0,
+  "harm": 0.01,
+  "scope": 1.0,
+  "breakeven_false_per_attack": 55.37,
+  "breakeven_if_response_time_random": 55.52
+ },
+ {
+  "rate": 1.39,
+  "t_human_h": 4.0,
+  "blocked_m_per_h": 5.0,
+  "harm": 0.01,
+  "scope": 0.1,
+  "breakeven_false_per_attack": 553.68,
+  "breakeven_if_response_time_random": 553.5
+ },
+ {
+  "rate": 1.39,
+  "t_human_h": 4.0,
+  "blocked_m_per_h": 5.0,
+  "harm": 0.01,
+  "scope": 0.01,
+  "breakeven_false_per_attack": 5536.83,
+  "breakeven_if_response_time_random": 5536.34
+ },
+ {
+  "rate": 1.39,
+  "t_human_h": 4.0,
+  "blocked_m_per_h": 5.0,
+  "harm": 0.05,
+  "scope": 1.0,
+  "breakeven_false_per_attack": 11.07,
+  "breakeven_if_response_time_random": 11.11
+ },
+ {
+  "rate": 1.39,
+  "t_human_h": 4.0,
+  "blocked_m_per_h": 5.0,
+  "harm": 0.05,
+  "scope": 0.1,
+  "breakeven_false_per_attack": 110.74,
+  "breakeven_if_response_time_random": 110.87
+ },
+ {
+  "rate": 1.39,
+  "t_human_h": 4.0,
+  "blocked_m_per_h": 5.0,
+  "harm": 0.05,
+  "scope": 0.01,
+  "breakeven_false_per_attack": 1107.37,
+  "breakeven_if_response_time_random": 1110.41
+ },
+ {
+  "rate": 1.39,
+  "t_human_h": 4.0,
+  "blocked_m_per_h": 50.0,
+  "harm": 0.01,
+  "scope": 1.0,
+  "breakeven_false_per_attack": 5.54,
+  "breakeven_if_response_time_random": 5.54
+ },
+ {
+  "rate": 1.39,
+  "t_human_h": 4.0,
+  "blocked_m_per_h": 50.0,
+  "harm": 0.01,
+  "scope": 0.1,
+  "breakeven_false_per_attack": 55.37,
+  "breakeven_if_response_time_random": 55.45
+ },
+ {
+  "rate": 1.39,
+  "t_human_h": 4.0,
+  "blocked_m_per_h": 50.0,
+  "harm": 0.01,
+  "scope": 0.01,
+  "breakeven_false_per_attack": 553.68,
+  "breakeven_if_response_time_random": 552.12
+ },
+ {
+  "rate": 1.39,
+  "t_human_h": 4.0,
+  "blocked_m_per_h": 50.0,
+  "harm": 0.05,
+  "scope": 1.0,
+  "breakeven_false_per_attack": 1.11,
+  "breakeven_if_response_time_random": 1.11
+ },
+ {
+  "rate": 1.39,
+  "t_human_h": 4.0,
+  "blocked_m_per_h": 50.0,
+  "harm": 0.05,
+  "scope": 0.1,
+  "breakeven_false_per_attack": 11.07,
+  "breakeven_if_response_time_random": 11.11
+ },
+ {
+  "rate": 1.39,
+  "t_human_h": 4.0,
+  "blocked_m_per_h": 50.0,
+  "harm": 0.05,
+  "scope": 0.01,
+  "breakeven_false_per_attack": 110.74,
+  "breakeven_if_response_time_random": 110.86
+ },
+ {
+  "rate": 3.06,
+  "t_human_h": 1.0,
+  "blocked_m_per_h": 5.0,
+  "harm": 0.01,
+  "scope": 1.0,
+  "breakeven_false_per_attack": 30.09,
+  "breakeven_if_response_time_random": 30.12
+ },
+ {
+  "rate": 3.06,
+  "t_human_h": 1.0,
+  "blocked_m_per_h": 5.0,
+  "harm": 0.01,
+  "scope": 0.1,
+  "breakeven_false_per_attack": 300.9,
+  "breakeven_if_response_time_random": 300.73
+ },
+ {
+  "rate": 3.06,
+  "t_human_h": 1.0,
+  "blocked_m_per_h": 5.0,
+  "harm": 0.01,
+  "scope": 0.01,
+  "breakeven_false_per_attack": 3009.0,
+  "breakeven_if_response_time_random": 3012.9
+ },
+ {
+  "rate": 3.06,
+  "t_human_h": 1.0,
+  "blocked_m_per_h": 5.0,
+  "harm": 0.05,
+  "scope": 1.0,
+  "breakeven_false_per_attack": 6.02,
+  "breakeven_if_response_time_random": 6.02
+ },
+ {
+  "rate": 3.06,
+  "t_human_h": 1.0,
+  "blocked_m_per_h": 5.0,
+  "harm": 0.05,
+  "scope": 0.1,
+  "breakeven_false_per_attack": 60.18,
+  "breakeven_if_response_time_random": 60.17
+ },
+ {
+  "rate": 3.06,
+  "t_human_h": 1.0,
+  "blocked_m_per_h": 5.0,
+  "harm": 0.05,
+  "scope": 0.01,
+  "breakeven_false_per_attack": 601.8,
+  "breakeven_if_response_time_random": 600.32
+ },
+ {
+  "rate": 3.06,
+  "t_human_h": 1.0,
+  "blocked_m_per_h": 50.0,
+  "harm": 0.01,
+  "scope": 1.0,
+  "breakeven_false_per_attack": 3.01,
+  "breakeven_if_response_time_random": 3.01
+ },
+ {
+  "rate": 3.06,
+  "t_human_h": 1.0,
+  "blocked_m_per_h": 50.0,
+  "harm": 0.01,
+  "scope": 0.1,
+  "breakeven_false_per_attack": 30.09,
+  "breakeven_if_response_time_random": 30.16
+ },
+ {
+  "rate": 3.06,
+  "t_human_h": 1.0,
+  "blocked_m_per_h": 50.0,
+  "harm": 0.01,
+  "scope": 0.01,
+  "breakeven_false_per_attack": 300.9,
+  "breakeven_if_response_time_random": 299.16
+ },
+ {
+  "rate": 3.06,
+  "t_human_h": 1.0,
+  "blocked_m_per_h": 50.0,
+  "harm": 0.05,
+  "scope": 1.0,
+  "breakeven_false_per_attack": 0.6,
+  "breakeven_if_response_time_random": 0.6
+ },
+ {
+  "rate": 3.06,
+  "t_human_h": 1.0,
+  "blocked_m_per_h": 50.0,
+  "harm": 0.05,
+  "scope": 0.1,
+  "breakeven_false_per_attack": 6.02,
+  "breakeven_if_response_time_random": 6.01
+ },
+ {
+  "rate": 3.06,
+  "t_human_h": 1.0,
+  "blocked_m_per_h": 50.0,
+  "harm": 0.05,
+  "scope": 0.01,
+  "breakeven_false_per_attack": 60.18,
+  "breakeven_if_response_time_random": 60.08
+ },
+ {
+  "rate": 3.06,
+  "t_human_h": 4.0,
+  "blocked_m_per_h": 5.0,
+  "harm": 0.01,
+  "scope": 1.0,
+  "breakeven_false_per_attack": 121.89,
+  "breakeven_if_response_time_random": 121.85
+ },
+ {
+  "rate": 3.06,
+  "t_human_h": 4.0,
+  "blocked_m_per_h": 5.0,
+  "harm": 0.01,
+  "scope": 0.1,
+  "breakeven_false_per_attack": 1218.9,
+  "breakeven_if_response_time_random": 1217.31
+ },
+ {
+  "rate": 3.06,
+  "t_human_h": 4.0,
+  "blocked_m_per_h": 5.0,
+  "harm": 0.01,
+  "scope": 0.01,
+  "breakeven_false_per_attack": 12189.0,
+  "breakeven_if_response_time_random": 12169.0
+ },
+ {
+  "rate": 3.06,
+  "t_human_h": 4.0,
+  "blocked_m_per_h": 5.0,
+  "harm": 0.05,
+  "scope": 1.0,
+  "breakeven_false_per_attack": 24.38,
+  "breakeven_if_response_time_random": 24.46
+ },
+ {
+  "rate": 3.06,
+  "t_human_h": 4.0,
+  "blocked_m_per_h": 5.0,
+  "harm": 0.05,
+  "scope": 0.1,
+  "breakeven_false_per_attack": 243.78,
+  "breakeven_if_response_time_random": 243.17
+ },
+ {
+  "rate": 3.06,
+  "t_human_h": 4.0,
+  "blocked_m_per_h": 5.0,
+  "harm": 0.05,
+  "scope": 0.01,
+  "breakeven_false_per_attack": 2437.8,
+  "breakeven_if_response_time_random": 2436.47
+ },
+ {
+  "rate": 3.06,
+  "t_human_h": 4.0,
+  "blocked_m_per_h": 50.0,
+  "harm": 0.01,
+  "scope": 1.0,
+  "breakeven_false_per_attack": 12.19,
+  "breakeven_if_response_time_random": 12.21
+ },
+ {
+  "rate": 3.06,
+  "t_human_h": 4.0,
+  "blocked_m_per_h": 50.0,
+  "harm": 0.01,
+  "scope": 0.1,
+  "breakeven_false_per_attack": 121.89,
+  "breakeven_if_response_time_random": 121.88
+ },
+ {
+  "rate": 3.06,
+  "t_human_h": 4.0,
+  "blocked_m_per_h": 50.0,
+  "harm": 0.01,
+  "scope": 0.01,
+  "breakeven_false_per_attack": 1218.9,
+  "breakeven_if_response_time_random": 1217.88
+ },
+ {
+  "rate": 3.06,
+  "t_human_h": 4.0,
+  "blocked_m_per_h": 50.0,
+  "harm": 0.05,
+  "scope": 1.0,
+  "breakeven_false_per_attack": 2.44,
+  "breakeven_if_response_time_random": 2.43
+ },
+ {
+  "rate": 3.06,
+  "t_human_h": 4.0,
+  "blocked_m_per_h": 50.0,
+  "harm": 0.05,
+  "scope": 0.1,
+  "breakeven_false_per_attack": 24.38,
+  "breakeven_if_response_time_random": 24.44
+ },
+ {
+  "rate": 3.06,
+  "t_human_h": 4.0,
+  "blocked_m_per_h": 50.0,
+  "harm": 0.05,
+  "scope": 0.01,
+  "breakeven_false_per_attack": 243.78,
+  "breakeven_if_response_time_random": 243.38
+ }
+]

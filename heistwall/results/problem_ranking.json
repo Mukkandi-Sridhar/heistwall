@@ -1,0 +1,117 @@
+{
+ "criteria": [
+  "harm",
+  "evidence",
+  "gap_in_todays_tools",
+  "testable_tonight",
+  "small_team_can_deploy"
+ ],
+ "scores": {
+  "P1 false origin: valid-looking payments nobody ordered or funded": [
+   4,
+   5,
+   5,
+   5,
+   4
+  ],
+  "P2 blunt or slow stopping": [
+   4,
+   4,
+   4,
+   5,
+   4
+  ],
+  "P3 one provider holds many banks' keys": [
+   5,
+   5,
+   4,
+   4,
+   2
+  ],
+  "P4 AI agents going past their authority": [
+   4,
+   4,
+   3,
+   4,
+   4
+  ],
+  "P5 record-by-record data theft through partner APIs": [
+   3,
+   5,
+   2,
+   4,
+   4
+  ],
+  "P6 fixes too slow or not announced": [
+   4,
+   5,
+   2,
+   2,
+   3
+  ],
+  "P7 people tricked into paying (scams)": [
+   5,
+   5,
+   3,
+   2,
+   3
+  ],
+  "P8 not enough responders": [
+   4,
+   4,
+   3,
+   1,
+   2
+  ]
+ },
+ "result": {
+  "P1 false origin: valid-looking payments nobody ordered or funded": {
+   "mean": 4.6,
+   "first_any_weights": 0.912,
+   "first_weights_and_scores_shaken": 0.522,
+   "top3_any_weights": 1.0
+  },
+  "P2 blunt or slow stopping": {
+   "mean": 4.2,
+   "first_any_weights": 0.0,
+   "first_weights_and_scores_shaken": 0.23,
+   "top3_any_weights": 0.825
+  },
+  "P3 one provider holds many banks' keys": {
+   "mean": 4.0,
+   "first_any_weights": 0.075,
+   "first_weights_and_scores_shaken": 0.102,
+   "top3_any_weights": 0.666
+  },
+  "P4 AI agents going past their authority": {
+   "mean": 3.8,
+   "first_any_weights": 0.0,
+   "first_weights_and_scores_shaken": 0.079,
+   "top3_any_weights": 0.211
+  },
+  "P5 record-by-record data theft through partner APIs": {
+   "mean": 3.6,
+   "first_any_weights": 0.0,
+   "first_weights_and_scores_shaken": 0.035,
+   "top3_any_weights": 0.128
+  },
+  "P6 fixes too slow or not announced": {
+   "mean": 3.2,
+   "first_any_weights": 0.0,
+   "first_weights_and_scores_shaken": 0.006,
+   "top3_any_weights": 0.0
+  },
+  "P7 people tricked into paying (scams)": {
+   "mean": 3.6,
+   "first_any_weights": 0.013,
+   "first_weights_and_scores_shaken": 0.023,
+   "top3_any_weights": 0.171
+  },
+  "P8 not enough responders": {
+   "mean": 2.8,
+   "first_any_weights": 0.0,
+   "first_weights_and_scores_shaken": 0.002,
+   "top3_any_weights": 0.0
+  }
+ }
+}

@@ -1,0 +1,12 @@
+seed 11: 343436 payments, 145388 releases, 0 differences
+seed 12: 137365 payments, 125652 releases, 0 differences
+seed 16: 183503 payments, 142779 releases, 0 differences
+seed 13: 343333 payments, 164995 releases, 0 differences
+seed 14: 345074 payments, 152251 releases, 0 differences
+seed 15: 136968 payments, 125716 releases, 0 differences
+seed 17: 2124037 payments, 157260 releases, 0 differences
+seed 21: 142534 payments, 142509 releases, 0 differences
+seed 22: 135872 payments, 134856 releases, 0 differences
+seed 23: 326002 payments, 129957 releases, 0 differences
+seed 24: 127184 payments, 126812 releases, 0 differences
+identical on 1548175 releases

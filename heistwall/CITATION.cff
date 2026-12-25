@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it."
+title: "HeistWall: limiting theft from inside a bank with evidence from outside it"
+type: software
+authors:
+  - name: "Mukkandi Sridhar"
+version: 0.1.0
+date-released: 2026-12-25
+license: Apache-2.0

@@ -1,0 +1,51 @@
+PASS start state
+PASS refill
+PASS refill (rule can actually happen)
+PASS signed exit
+PASS signed exit (rule can actually happen)
+PASS unsigned exit, any account
+PASS unsigned exit, any account (rule can actually happen)
+PASS unsigned payment to the thief at another hostile bank
+PASS unsigned payment to the thief at another hostile bank (rule can actually happen)
+PASS signed payment to the thief at another hostile bank
+PASS signed payment to the thief at another hostile bank (rule can actually happen)
+PASS money arrives from outside
+PASS money arrives from outside (rule can actually happen)
+PASS signed transfer inside
+PASS signed transfer inside (rule can actually happen)
+PASS money goes out of date, is spent elsewhere, or the key is replaced
+PASS money goes out of date, is spent elsewhere, or the key is replaced (rule can actually happen)
+PASS money arrives but does not count yet
+PASS money arrives but does not count yet (rule can actually happen)
+PASS it starts to count
+PASS it starts to count (rule can actually happen)
+PASS it is taken back before it counts
+PASS it is taken back before it counts (rule can actually happen)
+PASS bound follows
+PASS BROKEN: money taken back after it counted is caught
+PASS BROKEN: vouched balance not reduced is caught
+PASS BROKEN: unvouched inside transfer creates vouched money is caught
+PASS BROKEN: allowance not charged is caught
+ALL AS EXPECTED
+PASS start state
+PASS time passes
+PASS time passes (can happen)
+PASS a payment takes its share and joins a lane
+PASS a payment takes its share and joins a lane (can happen)
+PASS it leaves, using some and giving back the rest
+PASS it leaves, using some and giving back the rest (can happen)
+PASS it expires or asks again
+PASS it expires or asks again (can happen)
+PASS the approver lowers the limit
+PASS the approver lowers the limit (can happen)
+PASS the approver raises the limit
+PASS the approver raises the limit (can happen)
+PASS claim 1 follows
+PASS BROKEN: payments do not hold their share while they wait is caught
+PASS BROKEN: a payment leaves with more than it held is caught
+PASS BROKEN: used money is given back is caught
+PASS BROKEN: a new limit starts full is caught
+PASS adding one more receiver
+PASS claim 2 follows
+PASS two hostile banks: the receivers' bound alone is NOT claimed
+ALL AS EXPECTED

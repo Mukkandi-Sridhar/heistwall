@@ -1,0 +1,17 @@
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}\usepackage{mathptmx}\usepackage{tikz}\usetikzlibrary{arrows.meta,positioning}
+\begin{document}\fontsize{8}{9.5}\selectfont
+\begin{tikzpicture}[>={Stealth[length=4pt]},b/.style={draw,rounded corners=2pt,align=center,inner sep=4pt,line width=.5pt},q/.style={b,fill=black!5},g/.style={b,fill=blue!8},node distance=5mm and 9mm]
+\node[b](p){payment of $x$\\from a bank we do not trust};
+\node[q,below=of p](o){signed by the payer's own key,\\known outside the bank?};
+\node[q,below=of o](f){money the network saw arrive\\covers $v=\min(x,V)$. Is $v=x$?};
+\node[g,below=6mm of f](r){\textbf{release now}, $V\leftarrow V-v$};
+\node[q,right=16mm of o](l){rest $u$ larger than\\the set size?};
+\node[b,below=of l](a){wait for the bank's small\\\textbf{allowance}, then use $u$};
+\node[b,below=of a](h){ask someone\\outside the bank};
+\draw[->](p)--(o);\draw[->](o)--node[left]{yes}(f);\draw[->](f)--node[left]{yes}(r);
+\draw[->](o)--node[above]{no}(l);\draw[->](f.east)--node[above]{no}++(6mm,0)|-([yshift=-2.5mm]l.west);
+\draw[->](l)--node[right]{no}(a);\draw[->](l.east)--++(5mm,0)|-node[pos=.25,right]{yes}(h.east);
+\draw[->](a.west)--++(-4mm,0)|-([yshift=1.6mm]r.east);\draw[->]([yshift=-1.6mm]h.west)--node[below]{yes}([yshift=-1.6mm]h.west-|r.east);
+\end{tikzpicture}
+\end{document}
