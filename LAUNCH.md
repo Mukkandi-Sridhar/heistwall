@@ -11,7 +11,7 @@
 
 ## Plan since 28 December
 - **The short paper (`heistwall/paper/short.pdf`) is the one to submit first.** The long paper is its technical report.
-- **Send `proposal/data-request.pdf`** to one cooperative bank or payment company. Fill in the contact line first.
+- **Send `proposal/data-request.pdf`** to one cooperative bank or payment company. Add your contact details to your own copy first.
 - **Stop date, suggested: 31 March 2027.** With no measured share from a modern bank by then, stop the defence line and keep what is useful alone.
 - A possible workshop is WEIS 2027 (https://weis2027.econinfosec.org). A list gives 21 January 2027 as the deadline, but its own site did not confirm that on 28 December. Check.
 

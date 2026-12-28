@@ -12,6 +12,6 @@ Limiting how much a hacked bank can lose.
 | [`originals/`](originals/) | The three files as downloaded, under the project's first name, VouchGate. Do not edit |
 | [`LAUNCH.md`](LAUNCH.md) | What to do before and after publishing |
 
-**This is research code.** Nobody outside the project has reviewed it, all results come from invented traffic, and it must not guard real money. Start with [the project README](heistwall/README.md).
+**This is research code.** Nobody outside the project has reviewed it, the theft results come from invented traffic (only the share of vouched money was also measured on real, old bank records), and it must not guard real money. Start with [the project README](heistwall/README.md).
 
 Licence: Apache 2.0, see [LICENSE](LICENSE).

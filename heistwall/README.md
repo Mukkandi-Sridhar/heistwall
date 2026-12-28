@@ -11,7 +11,7 @@ If both are true the payment leaves at once. Everything else shares one small al
 
 > Money that someone other than the sending bank can vouch for moves freely. Money nobody can vouch for shares one small allowance.
 
-**This is research code.** Nobody outside the project has reviewed it, all results come from invented traffic, and it must not guard real money.
+**This is research code.** Nobody outside the project has reviewed it, the theft results come from invented traffic (only the share of vouched money was also measured on real, old bank records), and it must not guard real money.
 
 ## Try it
 
