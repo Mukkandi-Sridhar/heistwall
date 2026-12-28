@@ -89,7 +89,7 @@ def main(argv=None) -> int:
     for k, v in r.items():
         print(f"{k:17} {v:.1%}" if "share" in k else f"{k:17} {v:,}")
     s = r.get("vouched share", r["funded share"])
-    print("Under about 35% a plain limit is simpler and about as good." if s < .35 else "In our simulation this share gives a gain of roughly 1.5 times or more over a plain limit.")
+    print("Under about 37% a plain limit is simpler and about as good." if s < .37 else "In our simulation this share gives a gain of roughly 1.5 times or more over a plain limit.")
     if "vouched share" not in r:
         print("Best case only: it assumes every customer has a key registered outside the bank.")
     return 0

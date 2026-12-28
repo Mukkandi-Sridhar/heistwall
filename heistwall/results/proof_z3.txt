@@ -61,6 +61,10 @@ PASS vouched part: an honest customer signs a payment to the thief
 PASS vouched part: money goes out of date or the key is replaced
 PASS vouched part follows
 PASS several hostile banks: an unvouched payment to the thief at another guarded bank breaks this
+PASS variant, several hostile banks: signed payment to the thief at another hostile bank
+PASS variant, several hostile banks: unvouched payment to the thief at another hostile bank
+PASS variant, several hostile banks: signed exit to an honest bank
+PASS variant, several hostile banks: unvouched exit to an honest bank
 PASS adding one more receiver
 PASS claim 2 follows
 PASS two hostile banks: the receivers' bound alone is NOT claimed

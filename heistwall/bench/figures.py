@@ -38,8 +38,13 @@ def fig_receivers():
         y,e=err([T[f"0.5 {i} receivers: {k}"]["loss"] for i in M]); ax.errorbar(x,y,yerr=e,color=c,marker=m,ms=4,ls=ls,capsize=2,label=l,mfc="white" if k=="HeistWall without the rule" else c)
     ax.axvline(2,color="#CCC",lw=.8,zorder=0); ax.text(2.07,.36,"as reported\nin Bhavnagar",color=GREY,fontsize=7,va="bottom"); ax.set_yscale("log"); ax.set_yticks([.5,1,2,5,10,20,50],["0.5","1","2","5","10","20","50"]); ax.minorticks_off(); ax.set_ylim(.33,80); ax.set_xticks(x,[*M[:4],"1,000","3,000","no limit"])
     ax.set(xlabel="Receiving accounts the thief has",ylabel="Lost in a two-day theft\n(hours of normal flow, log scale)"); ax.legend(loc="lower center",bbox_to_anchor=(.42,1.0),ncols=2,handlelength=2.2,columnspacing=1,fontsize=6.8); return f
+def fig_keys():
+    K=json.load(open(R/"results/real_keys.json")); k=K["keys"]; x=[int(i) for i in k]; f,ax=plt.subplots(figsize=(W,2.2))
+    ax.axhline(37,color=PLAIN,lw=1,ls="--"); ax.text(1,37.8,"evidence starts to pay (37%)",color=PLAIN,fontsize=7)
+    ax.plot([0]+x,[0]+[100*k[str(i)]["invited"] for i in x],color=OURS,marker="o",ms=4,label="best accounts invited first"); ax.plot([0]+x,[0]+[100*k[str(i)]["chance"] for i in x],color=NET,marker="s",ms=3.5,ls=":",label="accounts chosen by chance")
+    ax.set(xlabel="Accounts that hold a key (%)",ylabel="Could be vouched for\n(% of value sent)",xlim=(0,102),ylim=(0,43)); ax.legend(loc="lower right",fontsize=7); return f
 if __name__=="__main__":
     F.mkdir(parents=True,exist_ok=True)
-    for n,g in (("share",fig_share),("time",fig_time),("parts",fig_parts),("waits",fig_waits),("traffic",fig_traffic),("receivers",fig_receivers)):
+    for n,g in (("share",fig_share),("time",fig_time),("parts",fig_parts),("waits",fig_waits),("traffic",fig_traffic),("receivers",fig_receivers),("keys",fig_keys)):
         try: f=g(); f.savefig(F/f"{n}.pdf",bbox_inches="tight",pad_inches=.02); figs[n]=f
         except (KeyError,FileNotFoundError) as x: print(n,"waits for",x)

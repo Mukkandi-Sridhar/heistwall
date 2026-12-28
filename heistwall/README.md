@@ -43,10 +43,11 @@ Loss in a two-day theft, in hours of the bank's normal payment flow, against the
 
 - The loss limit is proved, checked by machine, and held in every simulated run.
 - Vouched payments were never delayed during a theft.
-- **On real records the news is not good so far.** In the only real records we could test, a Czech bank from 1993 to 1998, at most 30.6 percent of the money sent to other banks could have been vouched for. That is below the roughly 37 percent where the gate starts to be worth it. See `bench/real_czech.py`.
+- **On real records the news is not good so far.** In the only real records we could test, a Czech bank from 1993 to 1998, at most 30.6 percent of the money sent to other banks could have been vouched for. That is below the roughly 37 percent where the gate starts to be worth it. See `bench/real_czech.py`. Not everyone would need a key: inviting the best 30 percent of accounts gave 74 percent of the benefit there (`bench/real_keys.py`).
 
 ## What it does not do
 - **It does not remove trust. It moves it** to whoever registers customer keys. Guard that place.
+- Customers must see the receiver and sign on something the bank does not control. If they sign in the bank's own app, a hacked bank can swap the receiver and the limit does not help.
 - It guards one payment system. Money that leaves by card, cash or another system is outside the limit.
 - It slows a theft and buys time. Someone still has to notice.
 - Below about 37 percent vouched it is hardly worth it. No modern bank has been measured.

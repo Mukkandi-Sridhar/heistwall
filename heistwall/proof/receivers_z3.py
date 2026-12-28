@@ -48,6 +48,13 @@ show("vouched part: start state",valid(Implies(And(V==S0,S0>=0,W==0,O==0,N==0),J
 for n,t in P.items(): show("vouched part: "+n,valid(Implies(And(J1,t),J2)),True)
 show("vouched part follows",valid(Implies(J1,O-N<=S0)),True)
 show("several hostile banks: an unvouched payment to the thief at another guarded bank breaks this",valid(Implies(And(J1,y>0,V2==V+y,W2==W,O2==O,N2==N),J2)),False)
+# A variant that is NOT in the library: money keeps only its vouched part when it reaches another guarded bank. K = all unvouched money that hostile banks let go, D = their allowance used.
+K,D,K2,D2,w=Reals("K D K2 D2 w"); X1,X2=And(J1,K>=0,K<=D),And(J2,K2>=0,K2<=D2)
+Y={"signed payment to the thief at another hostile bank":And(v>=0,v<=V,w>=0,V2==V-v+v,W2==W,O2==O,N2==N,K2==K,D2==D+w),
+"unvouched payment to the thief at another hostile bank":And(w>0,V2==V,W2==W,O2==O,N2==N,K2==K,D2==D+w),
+"signed exit to an honest bank":And(v>=0,v<=V,w>=0,V2==V-v,O2==O+v,W2==W,N2==N,K2==K+w,D2==D+w),
+"unvouched exit to an honest bank":And(w>0,V2==V,O2==O,W2==W,N2==N,K2==K+w,D2==D+w)}
+for n,t in Y.items(): show("variant, several hostile banks: "+n,valid(Implies(And(X1,t),X2)),True)
 # claim 2: gain = vouched part + unvouched part to the thief's receivers. drawn counts unvouched money to everybody. Sums over receivers are added one at a time, so one step shows any number.
 gain,V0,vp,up,drawn,C,R,B,b,g=Reals("gain V0 vp up drawn C R B b g")
 show("adding one more receiver",valid(Implies(And(up<=B,g<=b),up+g<=B+b)),True)

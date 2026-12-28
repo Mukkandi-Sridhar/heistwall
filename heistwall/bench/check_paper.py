@@ -1,4 +1,4 @@
-"""Recomputes the numbers printed in paper/main.tex from results/ and says which are not in the text. python bench/check_paper.py"""
+"""Recomputes the numbers printed in paper/main.tex and paper/short.tex from results/ and says which are not in the text. python bench/check_paper.py"""
 import json, pathlib, re, sys
 R=pathlib.Path(__file__).resolve().parent.parent; t=(R/"paper/main.tex").read_text(); t=re.sub(r"\s+"," ",t); J=lambda n: json.load(open(R/"results"/n))
 B,M,S,L,A,F=J("bench_repaired.json"),J("bench_main.json"),J("speed_repaired.json"),J("attack_us_library.json"),J("attack_us_sim.json"),J("floor.json"); old=J("superseded/run8_one_lane_thief.json")
@@ -25,7 +25,7 @@ w=B["waits"]; need("waits",f"{100*w['plain limit']['all honest'][0]:.0f} percent
 a,b=S["memory only"],S["journal, every payment synced to disk"]; need("speed",f"{a['median_ms']:.2f} ms at the median and {a['p99_ms']:.2f}"); need("speed disk",f"{b['median_ms']:.2f} and {b['p99_ms']:.2f} ms, or {b['per_second']:,}"); need("slowest",f"{b['max_ms']:.1f} ms"); n=S["journal, no disk sync"]; need("restart",f"{n['inputs']:,} inputs in {n['restart_seconds']}")
 need("old gains",f"{old['points']['0.5']['advantage']['ratio']:.2f} and {old['points']['0.9']['advantage']['ratio']:.2f}"); need("account limit",f"{M['points']['0']['account_limit']['loss'][0]:.0f}")
 k=A["taking_turns"]; need("turns",f"from {f(k['0.5 first come first served, no fake accounts']['loss'][0])} to {f(k['0.5 turns, no fake accounts']['loss'][0])}"); need("fakes",f(k["0.5 turns, 500 fake accounts"]["loss"][0])); need("held",f"{round(A['vouched_money_held']['0.9'][0],-1):.0f} hours of vouched"); h=A["hostile_enrolment"]["1"]; need("enrolment",f"{f(h['loss'][0])} hours on average, {h['worst_seed']:.0f}"); need("queue",f"{A['after_the_theft']['0.5 heistwall stolen payments cancelled']['hours_until_last_honest_payment_leaves'][0]:.0f} hours to clear")
-x=(R/"results/crosscheck.txt").read_text().split(); need("cross-check",f"{int(x[-2]):,} releases"); b=(R/"results/break_it.txt").read_text().split("\n")[-2].split(); need("deliberate breaks",f"in {b[2]} places and the tests noticed all {b[0]}")
+x=(R/"results/crosscheck.txt").read_text().split(); x_rel=x[-2]; need("cross-check",f"{int(x[-2]):,} releases"); b=(R/"results/break_it.txt").read_text().split("\n")[-2].split(); need("deliberate breaks",f"in {b[2]} places and the tests noticed all {b[0]}")
 v=J("speed_second_machine.json")["memory only"]; need("second machine",f"{v['median_ms']:.2f} ms at the median and {v['p99_ms']:.2f} ms at the 99th")
 Q=J("receivers.json"); Z=Q["frozen"]; z=lambda q,m,k="HeistWall":Z[f"{q} {m} receivers: {k}"]
 for m in("10","50","127","300","1000","3000","unlimited"): need("receivers "+m," & ".join(f(x["loss"][0]) for x in(z("0.5",m,"plain limit"),z("0.5",m,"rival with the same rule"),z("0.5",m,"HeistWall without the rule"),z("0.5",m),z("0.9",m))))
@@ -40,4 +40,11 @@ need("mass expiry",f"{L['mass_expiry']['one_tick_ms']:.0f} ms"); need("bound of"
 import csv
 st=[r for r in csv.DictReader(open(R/"results/strategies.csv")) if r["pace"]=="quarter pace"]; need("slow thief",f"loses {max(float(r['plain']) for r in st):.1f} hours"); need("slow thief ours",f"{max(float(r['hw50']) for r in st):.1f} at 50 percent vouched, since")
 viol=sum(v.get("violations",0) for p in("main","stricter_tuning","small","size","again","traffic","time","few_accounts") for v in B[p].values() if isinstance(v,dict)); print("bound violations in all repaired runs:",viol); bad+=viol
+k=J("real_keys.json"); kk=k["keys"]["30"]; e=100*k["share if everyone has a key"]
+keys=[("keys invited",f"gives {100*kk['invited']:.1f} percent, against {100*kk['chance']:.1f}"),("keys part",f"That is {100*k['tests']['K1']:.1f} percent of")]
+need("keys all",f"would give {e:.1f} percent"); [need(*x) for x in keys]
+t=re.sub(r"\s+"," ",(R/"paper/short.tex").read_text()); print("--- short paper"); [need(*x) for x in keys]; need("keys all",f"Keys for all give {e:.1f} percent"); need("beats chance",f"beat chance by {k['tests']['K2']:.1f} times"); need("abstract keys",f"gives {100*k['tests']['K1']:.0f} percent of the benefit")
+for m,n in(("50","50"),("127","127"),("300","300"),("1000","1,000"),("unlimited","No limit")): need("short table "+m,n+" & "+" & ".join(f(x["loss"][0]) for x in(z("0.5",m,"plain limit"),z("0.5",m,"rival with the same rule"),z("0.5",m,"HeistWall without the rule"),z("0.5",m))))
+need("ratio",f"{z('0.5','127')['against_rival'][0]:.2f} times less"); need("evidence alone",f"by {B['main']['0.5']['ratio'][0]:.2f} times"); need("short late",f"{100*z('0.5','127')['quiet_late_unvouched'][0]:.1f} percent of their payments"); c=J("real_czech.json")
+need("short czech",f"{100*c['funded share']:.1f} percent of the value"); need("short count",f"{c['payments counted']:,} payments to other banks, worth {c['money sent']/1e6:.0f} million crowns"); need("short accounts",f"{c['accounts ever paid from another bank']:,} of {c['accounts with transfers']:,} accounts"); need("short cash",f"{100*c['cash, part of all money in']:.0f} percent of the money that came in was cash"); need("releases",f"{int(x_rel):,} releases")
 print("everything matches" if not bad else f"{bad} to look at"); sys.exit(bad>0)

@@ -1,0 +1,36 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{mathptmx,microtype,enumitem,booktabs,array}
+\usepackage[a4paper,margin=22mm]{geometry}\setlist{nosep,leftmargin=1.4em}\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\pagestyle{empty}
+\begin{document}
+{\LARGE\bfseries One number from your bank\par}
+{\large A request to banks, cooperative banks and payment companies\par}
+Mukkandi Sridhar, HeistWall research project, December 2026
+
+\textbf{Why.} In several recent thefts criminals controlled a bank's own systems, and every payment they sent looked valid. A payment network can limit such a theft. It can do so with less harm to honest customers if it can tell which money really arrived from other banks. How much money is that? We found no public figure for any modern bank. The only real records we could test, a Czech bank from 1993 to 1998, gave 30.6 percent, too little to be worth it.
+
+\textbf{What we ask.} One percentage, called the \emph{funded share}: of the money your customers send to other banks, how much is covered by money that arrived for them from other banks before?
+
+\textbf{How.}
+\begin{enumerate}
+\item Export at least twelve weeks of payments to and from \emph{other} banks, sorted by time, with four columns: \texttt{time}, \texttt{account} (any scrambled code), \texttt{direction} (\texttt{in} or \texttt{out}), \texttt{amount}. No names. Leave out cash, loans and transfers inside the bank.
+\item On your own computer, with no internet needed, run \texttt{python -m heistwall.measure payments.csv}
+\item It prints three totals. Share only the percentage, and only if your management and legal team agree.
+\end{enumerate}
+
+\textbf{What we never ask for.} Names, account numbers, raw payments, passwords, or access to any system. Please do not send any.
+
+\textbf{What you get.} Your own result, and what it means:
+\begin{center}\small\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.70\linewidth}@{}}\toprule
+Funded share & Meaning, from our simulation\\\midrule
+Under 37\% & Use a plain limit on what leaves the bank. Evidence would add little\\
+37 to 60\% & Evidence could cut the worst loss about 1.5 to 2 times, if customers hold keys outside the bank\\
+Over 75\% & More than 3 times, if customers hold keys outside the bank\\\bottomrule
+\end{tabular}\end{center}
+This is the best case, as if every customer had such a key. Whatever the result, a limit on what your bank can send to any one receiving account helped most in our simulation, and it needs no keys.
+
+\textbf{What we will do with it.} Publish the percentage with the kind of bank and the country. Your bank is named only if you want it. A low number is as useful to us as a high one, and we will publish it too.
+
+\textbf{Please know.} This is unreviewed research and not legal advice. We hope for a first answer by 31 March 2027.
+
+Contact: \underline{\hspace{8cm}}
+\end{document}

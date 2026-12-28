@@ -23,7 +23,9 @@
 
 **How far to trust it.** Trust the logic and the code more than the numbers. Every payment in the experiments is invented. The share of a real bank's money that could be vouched for decides how useful this is. In the only real records we could test, a Czech bank from 1993 to 1998, at most 30.6 percent of the money sent to other banks could have been vouched for. That is below the roughly 37 percent where the gate starts to be worth it. See `bench/real_czech.py`. A modern bank may do better or worse; we have not measured one. An AI system reviewed the work on 28 December (`research/17-outside-review.md`). No human expert has.
 
-**What it does not cover.** The gate limits one payment system. Money that leaves by card, cash machine, cheque or another system is outside the promise. Most of the Cosmos money left as cash.
+**Who needs a key.** Not everyone. On the Czech records, inviting the best 30 percent of accounts gave 74 percent of the benefit of keys for all. We had asked for 75 before the test, so it failed by a little.
+
+**What it does not cover.** Customers must see the receiver and sign on something the bank does not control. In the bank's own app a hacked bank could swap the receiver, and vouched money would leave without limit. The gate limits one payment system. Money that leaves by card, cash machine, cheque or another system is outside the promise. Most of the Cosmos money left as cash.
 
 **What failed.** Two of eight tests fixed in advance failed. Nine attacks broke the first design, and a later review found six more faults in the code. One repair looked excellent and was worthless. A simpler rival beats us against a simple thief.
 
@@ -656,7 +658,7 @@ This is the most important next step, and it needs only totals. For one month:
 
 This gives the *funded* share, as if every customer had a key. It is the best case. Multiply by the share of money sent by customers who would register a key to get a first guess. Start with a few weeks that you do not count, so that accounts can fill. No names need to leave the bank.
 
-- Under 35 percent: stop. A plain limit is simpler and about as good.
+- Under 37 percent: stop. A plain limit is simpler and about as good.
 - 35 to 60 percent: useful, about 1.5 to 2 times better.
 - Above 75 percent: strong, more than 3 times better.
 

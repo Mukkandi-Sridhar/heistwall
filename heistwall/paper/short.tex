@@ -1,0 +1,117 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{mathptmx}
+\usepackage[a4paper,margin=18mm,columnsep=6.5mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,microtype,titlesec,enumitem,caption}
+\usepackage[hidelinks]{hyperref}
+\titleformat{\section}{\large\bfseries}{\thesection}{.6em}{}
+\titlespacing*{\section}{0pt}{9pt plus 2pt}{4pt}
+\setlist{nosep,leftmargin=1.3em}\captionsetup{font=small,labelfont=bf}
+\newtheorem{theorem}{Theorem}
+\newcommand{\p}[1]{\smallskip\noindent\textbf{#1}}
+\begin{document}
+\title{\vspace{-8mm}\textbf{How Much Can a Hacked Bank Lose?\\HeistWall: Outside Evidence, a Proved Limit, and a Test on Real Records}}
+\author{Mukkandi Sridhar\\[2pt]{\small Short paper. Draft of 28 December 2026. Not peer reviewed.}}
+\date{}\maketitle
+\begin{abstract}
+\noindent When thieves control a bank's own systems, every payment they send looks valid. We ask how much such a bank can lose, and what evidence from outside the bank is worth. In our design, HeistWall, the payment network lets money go at once if the customer signed for it on something the bank does not control and the network saw that money arrive. All other money shares one allowance per bank, and each receiving account gets only a little of it from each bank. We prove what thieves can net through that payment system, for any number of hostile banks, and a tighter bound for one. In simulation with half the money vouched for and 127 receiving accounts, a two-day theft falls from 52.3 hours of normal payment flow under a tuned limit to 4.4. But a plain limit with the same receiver rule already reaches 6.3. Then we test the assumption that matters on real records. At a Czech bank from 1993 to 1998, at most 30.6 percent of money sent to other banks could have been vouched for, below the 37 percent where evidence starts to pay. Keys are a second hurdle, though a smaller one: inviting the right 30 percent of accounts gives 74 percent of the benefit. Our advice to a bank today is to limit what each receiver may get, and to measure before building the rest.
+\end{abstract}
+
+\section{The question}
+In February 2026 someone wrote false balances into four accounts at a cooperative bank in Bhavnagar, India. Over a weekend Rs 7.34 crore left as ordinary transfers, to 127 accounts in one report~\cite{bhav1} and 135 in another~\cite{bhav3}. The network could not know that the money did not exist. The only party it could ask was the bank.
+
+A limit on how fast a bank may send contains such a theft. It treats a stolen payment and a salary alike, so it is loose or it hurts honest customers. Can evidence from outside the bank make the limit tighter without that harm? We give a design, a proof, a simulation, and a first test on real records, which goes partly against us. We make three points.
+\begin{enumerate}
+\item Outside evidence gives a provable limit on theft (Section~\ref{s:b}).
+\item Most of the practical gain comes from a simpler rule, a limit per receiving account (Section~\ref{s:sim}).
+\item Whether evidence adds enough on top depends on a number that nobody publishes. The one bank we could measure falls short (Section~\ref{s:real}).
+\end{enumerate}
+
+\section{The design}
+\p{Thief.} They may control the bank's systems and keys, invent balances and customers, own real accounts, and know our rules. They may not sign for honest customers, control the gate, or make another bank's settled money appear. \emph{Customers must see the receiver and sign on something the bank does not control}, such as the network's own app. If they sign in the bank's app, the bank can show one receiver and send another, and the guarantee is gone.
+
+\p{Scope.} The gate guards one payment system. Cards, cash machines and other systems need their own limits.
+
+\p{Rules.} The network keeps a \emph{vouched balance} $V$ per account: money it saw arrive and has not seen leave.
+\begin{itemize}
+\item A payment $x$ signed with the customer's outside key uses $v=\min(x,V)$. If $v=x$ it leaves at once.
+\item The rest, $u=x-v$, is \emph{unvouched}. It waits for the bank's allowance, a bucket of size $C$ refilled at the normal unvouched flow. Large amounts need a person outside the bank.
+\item Unvouched money from one bank to one receiving account also passes a small bucket, size $c$ and refill $r$. Only the outside approver may raise it.
+\end{itemize}
+Customers without evidence are slowed, not refused. The bank can neither set nor lift any limit.
+
+\p{Why receivers.} A hostile bank can invent senders. It cannot invent accounts at other banks. Networking has the same rule: if sources can be forged, queue by destination~\cite{tva}. Such accounts can be bought or rented, so this raises a price; it does not close a door.
+
+\section{What is proved}\label{s:b}
+Let $S$ be the accounts the thief can sign for and $V_0$ their vouched money at the start. Let $\mathit{in}$ be settled money that came in to $S$, plus vouched money honest customers signed over to $S$. The \emph{net take} is what left $S$ or a victim's account, minus $\mathit{in}$. $R(t)$ is the refill granted by time $t$.
+\begin{theorem}
+If arrivals are final, honest customers see whom they pay, their keys are safe and the gate follows its rules, then for hostile banks $b$ the net take is at most $V_0+\sum_b (C_b+R_b(t))$.
+\end{theorem}
+\begin{theorem}
+If one bank is hostile and the thief controls the set $M$ of receiving accounts elsewhere, the net take that reaches $M$ is at most $V_0+\min\bigl(C+R(t),\sum_{j\in M}(c_j+r_jt)\bigr)$.
+\end{theorem}
+\noindent\emph{Why.} Follow two quantities. Vouched money can only come from the start or from outside, so $V$ plus the vouched money that left, minus $\mathit{in}$, never passes $V_0$. Unvouched money must be paid for from the allowance, and at each receiver from its bucket. The Z3 solver confirms every step for all amounts, and rejects nine deliberately broken rules. A search of every order of events in a small world (26,286 states) found no violation.
+
+\p{What the proof does not say.} With two hostile banks the second theorem fails: unvouched money sent to the thief at the other bank becomes vouched there. If only the vouched part of a payment stayed vouched on the way, Z3 confirms the vouched step for any number of hostile banks, but honest people paid from there would lose evidence. We have not built that variant. And a shop, wallet or exchange that gives the thief value for a payment is not in $M$.
+
+\section{Simulation: the receiver rule does most of the work}\label{s:sim}
+All traffic here is invented: 10,000 customers, 35,000 payments a week, 300 approved billers. The thief picks the worst of 55 strategies for each method. Both methods are tuned on separate data to at most 1 percent of quiet-week payments over an hour late. Each point uses 30 unused simulated banks. (The evidence-only column has a stricter target, 1 percent of payments without evidence.) A library and a separate simulator made the same decision on 1,548,175 releases.
+\begin{table}[t]\centering\small
+\caption{Loss in a two-day theft, in hours of the bank's normal flow. Half the money is vouched for in the last two columns.}\label{t:r}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Thief's & Plain & Plain + & Evidence & Evidence +\\
+receivers & limit & receiver rule & only & receiver rule\\\midrule
+50 & 52.3 & 2.5 & 28.4 & 1.7\\
+127 & 52.3 & 6.3 & 28.4 & 4.4\\
+300 & 52.3 & 14.0 & 28.4 & 10.0\\
+1,000 & 52.3 & 40.4 & 28.4 & 26.9\\
+No limit & 52.3 & 52.8 & 28.4 & 28.0\\\bottomrule
+\end{tabular}\end{table}
+
+Table~\ref{t:r} shows two different things. Evidence alone cuts the loss by 1.84 times, whatever the number of receivers. The receiver rule cuts it by eight times when the thief has 127 accounts, \emph{and needs no evidence at all}. It is worth nothing against a thief with thousands. Together they lose 4.4 hours, 1.44 times less than the plain limit with the rule.
+
+\p{Where it fails.} A thief who can cash out through approved billers takes 28.5 hours, as if there were no receiver rule. Customers without evidence pay the price: 1.6 percent of their payments are late in quiet weeks. If we allow only 1 percent of \emph{those} to be late, the plain limit with the rule wins by about a fifth. We fixed 24 tests before the experiments; eight failed, and the long version lists them. The approver in the simulation is never fooled.
+
+\section{Real records: is there enough evidence?}\label{s:real}
+Theory and simulation agree that evidence helps by about one over the unvouched share. Below 37 percent vouched the gain is under 1.5 times. What is the share at a real bank?
+
+\p{Data.} One Czech bank's records from 1993 to 1998 are public~\cite{berka}. They mark money from and to other banks. We counted 208,283 payments to other banks, worth 673 million crowns.
+
+\p{First hurdle: money the network saw.} If every customer had a key, 30.6 percent of the value could have been vouched for. A second count with separate code agrees. The gain over a plain limit would be about 1.4. The cause is cash: 75 percent of the money that came in was cash, and only 1,606 of 3,712 accounts with such transfers were ever paid from another bank.
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/keys.pdf}
+\caption{Real records. Share of money sent to other banks that could be vouched for in 1997 and 1998, by how many accounts hold a key. Accounts were ranked on the years before.}\label{f:k}\end{figure}
+
+\p{Second hurdle: keys.} Must everyone register one? We wrote the test down first: rank accounts by the years to 1996, then measure 1997 and 1998. Keys for all give 30.1 percent. Inviting the best 30 percent of accounts gives 22.4 percent, against 9.2 for the same number chosen by chance (Figure~\ref{f:k}). That is 74.4 percent of the full benefit. We had asked for 75, so the test failed, narrowly. Inviting beat chance by 2.4 times, where we had asked for 1.5.
+
+\p{What follows.} This is an old bank in a cash economy. Where wages arrive by transfer the share should be higher, but we found no public modern records that could show it, and we claim nothing. The records have no time of day, so we did not replay them through the gate.
+
+\section{Advice}
+\p{For a payment network or regulator.} Limit what one bank may send to one receiving account, at a place that bank cannot control. It needs no keys, and helps most when thieves have few accounts. Give larger limits to billers only with great care.
+
+\p{For a bank.} Measure your own share before paying for evidence. Our open tool reads times, scrambled account codes, directions and amounts, runs on the bank's own computer and prints only totals. Under 37 percent, stop there. Above it, invite customers who are paid from other banks first.
+
+\p{For researchers.} One modern measurement is worth more than another simulation. That includes ours.
+
+\section{Related work}
+\emph{Limits on receivers} exist. From March 2027 Brazil limits how much money received at night, at weekends or on holidays a customer may use before the next working day~\cite{bcb639}; the receiving institution enforces it. A patent application with a 2011 priority date describes a payment switch with thresholds for sender, receiver and bank, and a list by which a bank overrides them~\cite{panther}. In our setting the bank is the attacker and must have no such list. \emph{Weaker evidence, lower limit} is also in use: Pix payments from an unregistered device are capped until the bank validates it~\cite{pix}. \emph{Evidence outside a hacked institution} is demanded for Bitcoin withdrawals by Cui et al.~\cite{rbwa} and Syed et al.~\cite{iwap}, where what lacks evidence is held and what has it still counts against a budget. \emph{Rate limits} on bridges between blockchains have the same bound, a starting capacity plus rate times time~\cite{lessons}. In credit networks loss is bounded by the credit honest nodes extend, however many nodes an attacker adds~\cite{credit}. We found no work that joins limits a hostile bank cannot touch, evidence from outside it, and a proved bound. We may have missed one.
+
+\section{Conclusion}
+A hacked bank can say anything, but it cannot make another bank's money arrive, open accounts elsewhere, or sign for customers whose keys it never touches. Each of these facts limits a theft. The second is the cheapest to use and helped most in our simulation. The first and third give a guarantee whose value depends on how much money outsiders can vouch for. At the one real bank we measured, it was too little.
+
+\p{Use of AI.} AI tools did much of this work, including ideas, code, proofs, experiments, literature search and text, and an AI system reviewed it. \textbf{[Author to complete before submission: which systems and versions were used, and how the author checked the design, proofs, code, results and references.]} The author is responsible for all of it.
+
+\p{Availability.} Library, proofs, simulator, results, plans written before the experiments, and a longer version are in the project repository, not yet public. The Czech records state no licence and are not included.
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{0pt}
+\bibitem{bhav1} Vibes of India. Bhavnagar District Cooperative Bank: Rs 7.34 crore cyber heist, six arrested. July 2026.
+\bibitem{bhav3} DeshGujarat. Software hack at Bhavnagar co-op bank triggers Rs 7.34 crore fraud. 19 April 2026.
+\bibitem{tva} X. Yang, D. Wetherall and T. Anderson. A DoS-limiting network architecture. SIGCOMM, 2005.
+\bibitem{berka} P. Berka. Financial data set, PKDD'99 Discovery Challenge. 1999. Copy read at github.com/jlacko/berka-dataset.
+\bibitem{bcb639} Banco Central do Brasil. Resolu\c{c}\~{a}o BCB 639, 18 December 2026, Art.~2-C. Text read at LegisWeb.
+\bibitem{panther} Panther Payments. Method and system for facilitating person-to-person payments. US patent application 2024/0185208, priority date 3 May 2011. Abandoned.
+\bibitem{pix} The Paypers. Brazil's central bank tightens Pix security on new devices. Read December 2026.
+\bibitem{rbwa} J. Cui, R. Zhu and H. Tang. Release-bound withdrawal authorization for Bitcoin custody. arXiv:2611.25231, 2026.
+\bibitem{iwap} T. A. Syed, A. A. Khan and A. Akrama. Intent-bound authorization for cryptocurrency withdrawals under backend compromise. arXiv:2611.00839, 2026.
+\bibitem{lessons} M. Ahmadvand, P. Dobaczewski and C. Bouzerand. Lessons not learned: why cross-chain bridges keep losing billions the same way. arXiv:2611.12252, 2026.
+\bibitem{credit} P. Dandekar, A. Goel, R. Govindan and I. Post. Liquidity in credit networks: a little trust goes a long way. arXiv:1007.0515, 2010.
+\end{thebibliography}
+\end{document}

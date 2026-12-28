@@ -9,6 +9,12 @@
 - [ ] **Check the name as a trademark.** See "Name" below.
 - [ ] **Find one experienced co-author or adviser** in payments or security. This would help more than any further editing.
 
+## Plan since 28 December
+- **The short paper (`heistwall/paper/short.pdf`) is the one to submit first.** The long paper is its technical report.
+- **Send `proposal/data-request.pdf`** to one cooperative bank or payment company. Fill in the contact line first.
+- **Stop date, suggested: 31 March 2027.** With no measured share from a modern bank by then, stop the defence line and keep what is useful alone.
+- A possible workshop is WEIS 2027 (https://weis2027.econinfosec.org). A list gives 21 January 2027 as the deadline, but its own site did not confirm that on 28 December. Check.
+
 ## Order I suggest
 1. Finish the list above.
 2. Publish the repository on GitHub. Tag version 0.1.0.

@@ -52,7 +52,7 @@ This is not the most common payment fraud. In India most reported loss comes fro
 \begin{table}[t]\centering\small\caption{Questions, expectations and stopping rules.}\label{t:q}
 \begin{tabular}{@{}lL{.36\linewidth}L{.24\linewidth}L{.26\linewidth}@{}}\toprule
 & Question & We expect & We stop or change if\\\midrule
-Q1 & What share of a real bank's outgoing money did the network see arrive? & At least 50 percent at half of the banks measured & under 35 percent at most of them: we publish that and recommend a plain limit\\\addlinespace
+Q1 & What share of a real bank's outgoing money did the network see arrive? & At least 50 percent at half of the banks measured & under 37 percent at most of them: we publish that and recommend a plain limit\\\addlinespace
 Q2 & Does the simulated gain hold on real payment histories? & Loss within 20 percent of the rule ``plain limit times unvouched share'' & it does not: the simulator is wrong and we say so\\\addlinespace
 Q3 & How many receiving accounts can a thief get, and does a limit per receiver survive a patient one? & Fewer than 300 accounts in most known cases; at least a quarter less loss when the thief prepared for six months & thieves reach thousands, or the gain disappears once they prepare\\\addlinespace
 Q4 & Can keys be registered so that a hostile bank's false keys are noticed in time? & 95 percent of customers whose key was replaced object within the seven-day wait & they do not: the wait, or the registrar, must change\\\bottomrule
@@ -133,8 +133,8 @@ The first public figures on how much bank money outsiders could vouch for. An op
 \textbf{How to read your result.}
 \begin{center}\small\begin{tabular}{@{}lL{.68\linewidth}@{}}\toprule
 Funded share & Meaning, from our simulation\\\midrule
-Under 35\% & A plain limit on outflow is simpler and about as good. Use one\\
-35 to 60\% & Evidence could cut the worst loss about 1.5 to 2 times, if customers hold keys\\
+Under 37\% & A plain limit on outflow is simpler and about as good. Use one\\
+37 to 60\% & Evidence could cut the worst loss about 1.5 to 2 times, if customers hold keys\\
 Above 75\% & More than 3 times, if customers hold keys\\\bottomrule
 \end{tabular}\end{center}
 The funded share is the best case, as if every customer held a key outside the bank. The true figure is lower. Whatever the result, a bank should also limit each account, which stops simple thieves better than HeistWall does.
