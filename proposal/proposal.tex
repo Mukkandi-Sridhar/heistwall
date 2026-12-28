@@ -18,7 +18,7 @@ In February 2026 thieves wrote false balances into four accounts at a cooperativ
 
 We have designed a gate for the payment network, called HeistWall. It lets a payment go at once if two outsiders can vouch for it: the customer, by a signature with a key registered outside the bank, and the network, which saw the money arrive. Everything else shares one small allowance. We have proved the most a thief can take, shown that no gate with the same evidence can do much better while serving everyone on time, and built and tested the software. In simulation the loss falls 1.84 times when half the money can be vouched for, and 6.8 times at 90 percent. A second rule limits how much unvouched money each receiver may get. If the thief has 127 receiving accounts, the number reported in Bhavnagar, the loss at 50 percent falls to 4.4 hours of the bank's normal flow, against 52.3 for a plain limit.
 
-\textbf{All of that rests on two numbers nobody knows: how much of a real bank's money could be vouched for, and how many receiving accounts a thief can get.} Below about a third, the idea is not worth using. This project measures both, tests the design on real payment histories, and works on the two weak points we found ourselves: who receives the money, and who registers the keys. Each stage has a result, fixed now, that would make us stop.
+\textbf{All of that rests on two numbers nobody knows: how much of a real bank's money could be vouched for, and how many receiving accounts a thief can get.} Below about a third, the idea is not worth using. The only real records we could test, a Czech bank from 1993 to 1998, gave 30.6 percent, in an economy that ran on cash. Modern banks are unmeasured. This project measures both, tests the design on real payment histories, and works on the two weak points we found ourselves: who receives the money, and who registers the keys. Each stage has a result, fixed now, that would make us stop.
 
 \section{The problem}
 The thefts in Table~\ref{t:cases} used different methods and share one shape. A statement that only the bank could make was false, and nobody outside could tell.
@@ -38,7 +38,7 @@ This is not the most common payment fraud. In India most reported loss comes fro
 \section{What we already have}
 \begin{itemize}
 \item \textbf{A bound.} A thief who controls any number of banks nets at most their own money, plus the allowance, plus its refill. A solver checked every rule for all amounts. A search of 26,286 states in a small world found no violation and reached the bound exactly.
-\item \textbf{A floor.} If stolen payments look like those of customers without evidence, a gate that serves these customers on time must risk as much as they send. At 50 percent vouched, our guarantee is about 2 percent above this floor. So better evidence matters more than a cleverer limit, and this shapes the whole plan.
+\item \textbf{A floor.} If stolen payments look like those of customers without evidence, a gate that serves these customers on time must risk as much as they send. At 50 percent vouched, our guarantee is about 2 percent above this floor. So better evidence matters more than a cleverer limit, and this shapes the whole plan. The gate covers one payment system; cards and cash need their own limits.
 \item \textbf{A second bound.} A hostile bank can invent senders, not accounts at other banks. With a limit per receiver the thief nets at most the sum of the limits of the receivers they control. The best rival with the same rule loses 1.44 times more than we do at 50 percent vouched and 2.3 times at 90, with 127 receivers. The rule fails against a thief who can cash out through approved billers, or who holds thousands of accounts.
 \item \textbf{Software and tests.} An open library, a simulator that made the same decision on 1,548,175 releases, six tuned rival methods and 55 thief strategies.
 \item \textbf{A record of failure.} Two of our first eight tests fixed in advance failed, and six of the 16 for the receiver rule. Nine attacks broke the first design and a second review found six more faults in the code. All are repaired and published with the work.
@@ -46,7 +46,7 @@ This is not the most common payment fraud. In India most reported loss comes fro
 \begin{figure}[H]\centering\includegraphics[width=.5\linewidth]{share.pdf}
 \caption{Loss in a simulated two-day theft against the worst of 55 strategies. All traffic is invented. This project replaces the horizontal axis with a measured value.}\end{figure}
 
-\textbf{What is new, and what is not.} Limits, signatures and matching money out to money in all exist. The closest work, by Cui, Zhu and Tang~\cite{rbwa}, demands consent and balance evidence for Bitcoin withdrawals and caps the total. There, missing evidence refuses the payment. We found no published system in which evidence decides \emph{what is limited}, so that people without evidence are still served. We may have missed one, and stage 1 includes a systematic search.
+\textbf{What is new, and what is not.} Limits, signatures and matching money out to money in all exist. The closest work, by Cui, Zhu and Tang~\cite{rbwa}, demands consent and balance evidence for Bitcoin withdrawals and caps the total. There, missing evidence refuses the payment. We found no published system in which evidence decides \emph{what is limited}, so that people without evidence are still served. Limits on receivers exist: in December 2026 Brazil limited how fast customers may use money received at night or at weekends~\cite{bcb}. What we add is a limit that a hostile bank can neither set nor lift, with a proved bound. We may have missed something, and stage 1 includes a systematic search.
 
 \section{Questions, and what would prove us wrong}
 \begin{table}[t]\centering\small\caption{Questions, expectations and stopping rules.}\label{t:q}
@@ -147,6 +147,7 @@ The funded share is the best case, as if every customer held a key outside the b
 \bibitem{cm} LACNIC Blog. The perfect storm: the largest cyberattack on Brazil's financial system. 2025.
 \bibitem{brazil} Mattos Filho. Central Bank of Brazil limits on Pix and TED (BCB Resolutions 496 and 497). 2025.
 \bibitem{rbi} Reserve Bank of India. Exploring safeguards in digital payments to curb frauds. Discussion paper, 9 April 2026.
+\bibitem{bcb} Banco Central do Brasil. Resolu\c{c}\~{a}o BCB 639, 18 December 2026. Text read at LegisWeb.
 \bibitem{rbwa} J. Cui, R. Zhu and H. Tang. Release-bound withdrawal authorization for Bitcoin custody. arXiv:2611.25231, 2026.
 \end{thebibliography}
 \end{document}

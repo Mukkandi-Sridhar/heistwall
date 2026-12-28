@@ -19,26 +19,25 @@
 \setlist{nosep,leftmargin=1.3em}
 \captionsetup{font=small,labelfont=bf}
 \newtheorem{theorem}{Theorem}
+\newtheorem{observation}{Observation}
 \newcommand{\sys}{HeistWall}
 \begin{document}
 \title{\vspace{-8mm}\textbf{HeistWall: Limiting Theft From Inside a Bank\\With Evidence From Outside It}}
-\author{Mukkandi Sridhar\\[2pt]{\small Draft of 25 December 2026. Not peer reviewed. Simulated data only.}}
+\author{Mukkandi Sridhar\\[2pt]{\small Draft of 28 December 2026. Not peer reviewed. Mostly simulated data.}}
 \date{}
 \maketitle
 
 \begin{abstract}
 \noindent When thieves control a bank's own systems, the payment network receives orders that look perfect, for money that may not exist. A limit on how fast a bank can send money contains such a theft, but it is either loose
 enough to be useless or tight enough to stop honest customers. We propose a gate at the payment network that asks two questions the bank cannot answer for itself. Did the customer sign this order with a key known outside
-the bank? Did the network see this money arrive? If both are true, the payment is \emph{vouched for} and leaves at once. Everything else shares one small allowance. We prove that a thief who controls any number of banks can
-net at most that allowance plus its refill, and check the proof by machine. We also show a floor: if stolen payments look like those of customers who have no such evidence, a gate that serves these customers on time must risk as much as they send. Our guarantee is about
-2 percent above this floor when half the money can be vouched for. In simulation against 55 thief strategies, a two-day theft takes 1.84 times less than under the best tuned limit at 50 percent vouched and 6.8 times less at
-90 percent. Vouched payments were never delayed. A second rule uses the one thing a hostile bank cannot invent, which is receiving accounts at other banks: each receiver may get only a little unvouched money. We prove a second bound that grows with the number of receivers the thief has. With 127 of them, the number reported
-in a real case, the loss at 50 percent vouched falls to 4.4 hours of normal flow, against 52.3 for the plain limit and 6.3 for a plain limit given the same rule. A thief who can cash out through approved billers undoes this second gain. The gate gives nothing when nothing can be vouched for, it moves trust to whoever registers customer keys, and several of the tests we fixed in advance failed, which we report. All traffic
-is synthetic. How much of a real bank's money could be vouched for is the open question that decides its value.
+the bank? Did the network see this money arrive? If both are true, the payment is \emph{vouched for} and leaves at once. Everything else shares one small allowance for that bank. We prove that, on the payment system the gate guards, thieves who control any number of banks can
+net at most their own money plus the allowances of those banks and their refill, and check the proof by machine. Money that leaves by card, cash or another system is outside the bound. A second rule gives each receiving account at another bank a small limit for unvouched money, and a second bound, for one hostile bank, grows with the number of receiving accounts the thief has.
+In simulation against 55 thief strategies, with half the money vouched for, a two-day theft takes 28.4 hours of the bank's normal flow, against 52.3 under the best tuned limit. With the second rule and 127 receiving accounts, a number reported in a real case, it takes 4.4, against 6.3 for a plain limit given the same rule, so most of that gain comes from the rule itself. A thief who can cash out through approved billers undoes it, and several tests we fixed in advance failed.
+All simulated traffic is invented. In the only real records we could test, a Czech bank from 1993 to 1998, at most 30.6 percent of the money sent to other banks could have been vouched for, which by our own measure is too little to prefer the gate to a plain limit. Whether modern banks do better is the open question that decides its value.
 \end{abstract}
 
 \section{Introduction}
-In February 2026 someone wrote balances into four nearly empty accounts at a cooperative bank in Bhavnagar, India. The money did not exist. Over a weekend it left as real transfers, Rs 7.34 crore to 127 accounts~\cite{bhav1},
+In February 2026 someone wrote balances into four nearly empty accounts at a cooperative bank in Bhavnagar, India. The money did not exist. Over a weekend it left as real transfers, Rs 7.34 crore to 127 accounts in one report~\cite{bhav1} and 135 in another~\cite{bhav3},
 in about 1,170 payments~\cite{bhav2}. Staff found out on Monday. Every payment was correctly formed and came from the bank itself.
 
 This is a different problem from stolen passwords. The bank is the party that says a customer has money and has asked to send it. If the thief speaks for the bank, checks inside the bank are checks by the thief.
@@ -50,15 +49,16 @@ the bank. Neither fact covers every payment. Cash, loans and customers without k
 
 Our answer is to let evidence decide \emph{whether a payment is metered}, not whether it is allowed:
 \begin{quote}\itshape Money that someone other than the sending bank can vouch for moves freely. Money nobody can vouch for shares one small allowance.\end{quote}
-This paper makes five contributions.
+This paper makes six contributions.
 \begin{itemize}
 \item A gate, \sys, that joins two kinds of outside evidence with one rate limit per bank (Section~\ref{sec:design}).
-\item A bound on what a thief can net, whatever they do, and a floor for any gate that sees no more than ours and serves customers on time (Section~\ref{sec:bound}).
+\item A bound on what a thief can net through the guarded payment system, and a simple observation about what any gate must risk if it cannot tell the thief's payments from honest ones (Section~\ref{sec:bound}).
 \item A limit per receiver for unvouched money only, with a second bound that depends on how many receiving accounts the thief has (Sections~\ref{sec:receivers} and~\ref{sec:recvresults}).
 \item A library, a simulator that agrees with it on 1.5 million releases, and a comparison with six tuned rivals (Sections~\ref{sec:impl} and~\ref{sec:eval}).
 \item A record of how our own design broke, including one repair that looked excellent and was worthless (Section~\ref{sec:broke}).
+\item A first measurement on real bank records, which goes against us (Section~\ref{sec:czech}).
 \end{itemize}
-The parts are not new. Limits, signatures and matching money out to money in all exist (Section~\ref{sec:related}). In about 30 searches we did not find a published system in which evidence decides what is metered. We may have missed one.
+The parts are not new. Limits, signatures and matching money out to money in all exist (Section~\ref{sec:related}). Limits on receivers exist too, and so do rules in which weaker evidence means a lower limit rather than a refusal. What we have not found elsewhere is the combination: limits that a hostile bank can neither set nor lift, evidence that must come from outside that bank, and a proved bound on the theft. We may have missed it.
 
 \section{Four Thefts and One Pattern}\label{sec:cases}
 \begin{table}[t]\centering\small
@@ -78,6 +78,7 @@ The thief may control a bank's core system and its suppliers, hold the bank's ow
 money, stay for months, control several banks, and know every rule in this paper. The thief may not use an honest customer's own key, control the gate, forge signatures, or make another bank's settled money appear.
 
 \subsection{Not covered}
+Money that leaves by another way. The gate sees credit transfers on the system it guards. A hostile bank can also pay out through card networks, cash machines, cheques and other payment systems, and each needs its own limit. In the Cosmos case most of the money left as cash, so this gate would not have stopped that part. We list the case for the false statement, not as one the gate solves.
 Customers tricked into signing, stolen phones, attacks on the gate itself, and a bank that simply refuses to serve. In India, people reported Rs 22,931 crore of digital payment fraud in 2025, and in most cases the victim was manipulated into approving the payment~\cite{rbi}. This is a tool for a
 rarer event that can close a bank.
 
@@ -130,9 +131,9 @@ seven days. Vouched money that is not used goes out of date after 45 to 90 days.
 in all, before someone outside must agree. Every input is written to disk before the gate acts on it. Figure~\ref{fig:algo} gives the whole procedure.
 
 \subsection{A limit per receiver}\label{sec:receivers}
-A hostile bank can print senders. It cannot print receivers. Money is only gone once it reaches an account at another bank, and that bank checks who opens accounts. In Bhavnagar the thieves used 127~\cite{bhav1}. So each receiver has its own small bucket for \emph{unvouched} money from each guarded bank, with size $c$ and refill $r$.
+A hostile bank can print senders. It cannot print receivers at other banks, where somebody else checks who opens accounts. The same argument is old in networking: when source addresses can be forged, queue by destination~\cite{tva}. Receiving accounts are not free, but they can be bought or rented. In Bhavnagar the thieves used 127 or 135~\cite{bhav1,bhav3}. So each receiver has its own small bucket for \emph{unvouched} money from each guarded bank, with size $c$ and refill $r$.
 Vouched money is never counted, so a shop paid by customers with evidence sees no limit. A payment above $c$ needs the outside approver. One that does not fit waits at its receiver, oldest first, and takes no place in the lanes. What a payment turns out not to need, it gives back. Billers who are paid by many get a larger limit, which only the
-approver can grant. The bank cannot, or it would vouch for its thieves.
+approver can grant. The bank cannot, or it would vouch for its thieves. The limit must belong to the account where the money settles. If it belonged to a payment address or a virtual account number, one real account could count as many receivers.
 
 \subsection{Setting the allowance}
 The refill is the bank's own unvouched outflow, hour by hour, over some recent weeks that people have checked, and the capacity covers a few hours of it. Both should be as small as customers can bear, because their sum is exactly what the bank can lose before someone
@@ -141,7 +142,7 @@ customer lowers the unvouched flow, the refill and the loss.
 
 \section{What Can Be Promised}\label{sec:bound}
 Let $S$ be the accounts whose active key the thief holds, at any of the hostile banks. The thief's \emph{net take} by time $t$ is $G(t)=\mathit{out}(t)-\mathit{in}(t)$: money that left $S$ or any victim's account for places
-outside the hostile banks, minus settled money that came in to $S$. $V_0$ is what $S$ had vouched for at the start.
+outside the hostile banks, minus $\mathit{in}(t)$: settled money that came in to $S$ from outside, and vouched money that honest customers of a hostile bank signed over to $S$. The second kind was paid to the thief by its owner, so we do not count it as taken by force. $V_0$ is what $S$ had vouched for at the start.
 \begin{theorem}[Bound]\label{th:bound}
 If honest customers' keys are not used by the thief, arrivals are final, and the gate follows its rules, then for hostile banks $b$ with capacity $C_b$ and refill granted $R_b(t)$,
 \[G(t)\;\le\;V_0+\sum_b \bigl(C_b+R_b(t)\bigr)\quad\text{for all } t.\]
@@ -153,11 +154,11 @@ Let $V$ be the vouched balance of $S$, $W$ money on its way to $S$ that does not
 V+W+\mathit{out}-\mathit{in}&\le V_0+D,\label{eq:a}\\ D+T&\le \textstyle\sum_b (C_b+R_b).\label{eq:b}
 \end{align}
 A signed exit of $x=v+u$ lowers $V$ by $v$ and raises $\mathit{out}$ by $x$ and $D$ by $u$. An unsigned exit, from any account, raises $D$ by $x$, and raises $\mathit{out}$ by $x$ or, if it goes to $S$ at another hostile bank, $V$. An arrival raises $\mathit{in}$ and $V$ or $W$ equally. A
-signed transfer inside $S$ moves $V$. Ageing, card spending and key changes only lower $V$ or $W$. Refill raises $T$ by at most the growth of $R$, and use moves it from $T$ to $D$. So \eqref{eq:a} and \eqref{eq:b} are kept. As
+signed transfer inside $S$ moves $V$. An honest customer who signs $v$ of vouched money over to $S$ raises $V$ and $\mathit{in}$ equally. Ageing, card spending and key changes only lower $V$ or $W$. Refill raises $T$ by at most the growth of $R$, and use moves it from $T$ to $D$. So \eqref{eq:a} and \eqref{eq:b} are kept. As
 $V$, $W$ and $T$ are never negative, $G\le V_0+D\le V_0+\sum_b(C_b+R_b)$.
 \end{proof}
 $V_0$ is the thief's own real money, so beyond it the profit is at most the allowance. Sending money in circles, through own accounts or other hostile banks, does not help: \eqref{eq:a} counts it on both sides.
-The Z3 solver confirms each step for all amounts~\cite{z3}, and rejects four deliberately broken rules, among them arrivals that can be reversed after they count. A search through every order of events in two small worlds
+The Z3 solver confirms each step for all amounts~\cite{z3}, and rejects five deliberately broken rules, among them arrivals that can be reversed after they count. A search through every order of events in two small worlds
 (26,286 states in the larger) found no violation and reached the bound exactly, so for these rules it cannot be lowered.
 
 \subsection{A second bound, by receivers}
@@ -166,24 +167,24 @@ Suppose one bank is hostile and the thief controls the set $M$ of receiving acco
 \[G_M(t)\;\le\;V_0+\min\Bigl(C+R(t),\ \textstyle\sum_{j\in M}(c_j+r_j t)\Bigr).\]
 \end{theorem}
 \begin{proof}
-For receiver $j$ let $g$ be the unvouched money it got, $h$ what payments on their way to it hold, and $\ell$ what is left of its limit. Then $g+h+\ell\le c_j+r_j t$ at the start and after every rule: entering a lane moves $u$ from $\ell$ to $h$, leaving moves at most $h$ to $g$ and the rest back, and refill adds at most $r_j$ per unit of time. So $g\le c_j+r_j t$. By \eqref{eq:a}, vouched
-money that left, minus money that came in, is at most $V_0$. The unvouched part of $G_M$ went to $M$, and it also used the allowance.
+For receiver $j$ let $g$ be the unvouched money it got, $h$ what payments on their way to it hold, and $\ell$ what is left of its limit. Then $g+h+\ell\le c_j+r_j t$ at the start and after every rule: entering a lane moves $u$ from $\ell$ to $h$, leaving moves at most $h$ to $g$ and the rest back, and refill adds at most $r_j$ per unit of time. So $g\le c_j+r_j t$. With one hostile bank, $D$ is exactly the unvouched money that left. Take it from both sides of \eqref{eq:a}: vouched
+money that left, minus $\mathit{in}$, is at most $V_0$. The unvouched part of $G_M$ went to $M$, and it also used the allowance.
 \end{proof}
-Money sent to innocent people is not counted here. It is a loss to someone, but not a gain to the thief, and Theorem~\ref{th:bound} still limits it. Z3 confirms each step and rejects four broken versions. With \emph{two} hostile banks the second can print receivers for the first, and only Theorem~\ref{th:bound} remains.
+Money sent to other people is not counted here, and Theorem~\ref{th:bound} still limits it. That matters: a shop, wallet or exchange that hands the thief something of value for a payment is not in $M$, so this theorem does not bound what the thief gains there. Z3 confirms each step and rejects four broken versions. With \emph{two} hostile banks the theorem fails, even if we count only receivers at honest banks. The second bank prints receivers for the first, and what arrives there unvouched leaves again as vouched. Then only Theorem~\ref{th:bound} remains. This is not far-fetched, since one supplier may serve many banks. The theorem could be kept by letting only the vouched part of a payment stay vouched when it reaches another guarded bank, at the cost of honest receivers there. We have not built or tested that.
 
-\subsection{A floor for every gate}
-The second result says how much of this is unavoidable.
-\begin{theorem}[Floor]\label{th:floor}
+\subsection{What any gate must risk}
+How much of this is unavoidable? The next point follows at once from its assumptions, so we do not call it a theorem.
+\begin{observation}[Floor]\label{th:floor}
 Let honest customers send payments worth $U$ in some period, and suppose the thief can send others in their place that the gate cannot tell apart from them. Then a gate that releases the honest payments releases the thief's, and the
 thief takes $U$.
-\end{theorem}
+\end{observation}
 \begin{proof}
 The bank is the thief's, so it can drop the honest payments and send its own. The gate sees the same thing and therefore does the same thing. If the gate makes random choices, the odds are the same.
 \end{proof}
 When can the thief do this? For unsigned payments a hostile bank can name any payer, amount and time. Only the receiving accounts must look ordinary. For signed payments without funds the thief needs accounts of their own that look like
 customers'. The receiving accounts are the way below the floor. A thief with few receivers does not look like a bank's customers, who pay thousands, and a limit per receiver uses the difference. The floor in Table~\ref{tab:floor} is for the gate without that limit, or for a thief with receivers without end.
 
-The proof is short but it settles an argument. No cleverer rule helps a gate that sees the same evidence. A gate that gives customers without evidence normal service on a normal Monday must risk what they
+A cleverer rule helps only if it uses something in which the thief's payments differ from honest ones, as the limit per receiver does. A gate that has nothing of the kind and gives customers without evidence normal service on a normal Monday must risk what they
 send on a normal Monday. There are two ways out: make them wait, or find more evidence.
 
 Table~\ref{tab:floor} compares the promise $C+R$ that our tuned gate makes with this floor. At 50 percent vouched they are 30.0 and 29.4 hours. The gap grows when little is left to meter, because a thin stream is bumpy and
@@ -224,7 +225,7 @@ Loss is the thief's net take in hours of the bank's average flow. Each point use
 \begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/share.pdf}
 \caption{Loss in a two-day theft under the worst of 55 strategies. Bars are 95 percent intervals over 30 simulated banks. The net limit varies widely because a payday inside the theft makes room for stolen payments.}\label{fig:share}\end{figure}
 \subsection{Main result}
-Figure~\ref{fig:share} and Table~\ref{tab:main} show the outcome. Loss falls almost in proportion to the share that cannot be vouched for. \sys{} does not beat rate limiting. It shrinks what must be rate limited. With nothing vouched it is slightly worse than the
+For a gain of this kind theory already gives a rough answer, one over the unvouched share. The simulation mostly measures how far bumpy traffic keeps us from it, and which thief is worst. It cannot show what the vouched share of a real bank is. Figure~\ref{fig:share} and Table~\ref{tab:main} show the outcome. Loss falls almost in proportion to the share that cannot be vouched for. \sys{} does not beat rate limiting. It shrinks what must be rate limited. With nothing vouched it is slightly worse than the
 net limit, as we predicted. Below about 37 percent vouched the gain is under 1.5 times and may not repay the effort. No control, a cap per payment and the one-hour delay all lost the full 960 hours that the thief tried to take, since the thief simply
 sends more, smaller payments. The limit per account alone lost 630.
 \begin{table}[t]\centering\small
@@ -241,7 +242,7 @@ Vouched & Loss (h) & Gain & Late\\\midrule
 \end{tabular}\end{table}
 
 \subsection{Tests fixed in advance}
-Before any experiment we wrote down eight tests. Table~\ref{tab:tests} gives the outcome. Two failed. T2 asked for more than twice the rival's protection at 50 percent. Theorem~\ref{th:floor}, which we connected to this only later, explains why: for a gate that sees what ours sees, metering half the flow can gain at most about a factor of two. T5 failed because small streams are bumpy. Tuning for 0.3 percent instead of 1 brings lateness at 90 percent down to 0.67 percent and the gain to 6.2. A bank would sensibly choose that, but we
+Before any experiment we wrote down eight tests. Table~\ref{tab:tests} gives the outcome. Two failed. T2 asked for more than twice the rival's protection at 50 percent. Observation~\ref{th:floor}, which we connected to this only later, explains why: for a gate that sees what ours sees, metering half the flow can gain at most about a factor of two. T5 failed because small streams are bumpy. Tuning for 0.3 percent instead of 1 brings lateness at 90 percent down to 0.67 percent and the gain to 6.2. A bank would sensibly choose that, but we
 tried it after seeing the failure, so it is not a pass.
 \begin{table}[t]\centering\small
 \caption{Tests written before the experiments.}\label{tab:tests}
@@ -322,6 +323,13 @@ many payments and busy weekends, and tuned both methods again. The gain stayed b
 \begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/traffic.pdf}
 \caption{Gain over the plain limit when one invented property of the traffic changes. Bars are 95 percent intervals over 10 simulated banks.}\label{fig:traffic}\end{figure}
 
+\subsection{A first look at real records}\label{sec:czech}
+Can a real bank reach these shares? No bank gave us data, but the records of one Czech bank from 1993 to 1998 are public~\cite{berka}: 1,056,320 transactions, with money from and to other banks marked. We ran our own measuring tool on them, as if every customer had a key. Of 208,283 payments to other banks, worth 673 million crowns, 30.6 percent of the value could have been vouched for. A second count that shares no code gave the same, and so did 1998 alone (30.1 percent).
+
+\emph{This is below the 37 percent at which we say the gate starts to be worth it.} If the pattern of Table~\ref{tab:main} held there, the gain would be about 1.4. The reason is plain. Only 1,606 of 3,712 accounts with such transfers were ever paid from another bank, and 75 percent of the money that came in was cash. Transfers to other banks were also only 22 percent of the money that went out, which shows how much a gate on one payment system does not see.
+
+These records are old and from an economy that ran on cash. Banks where wages and pensions arrive by transfer may do better, but we have not measured one and do not claim it. The records have no time of day, so we did not replay them through the gate. Section~\ref{sec:recvresults} would also need to know how many senders each receiver has, and we did not test that here.
+
 \section{How It Broke}\label{sec:broke}
 We attacked our own design in the simulator and the library, with abstract thieves and no real system. Nine things broke (Table~\ref{tab:breaks}), and a second review of the finished code found six more. All now have a rule and a test. A few are worth telling, and so is a mistake in our own test.
 
@@ -355,7 +363,7 @@ With the paper drafted, we read the code again as a thief would. Six more things
 take money that was vouched for. (2) Old vouched money became new when it was sent to an account whose key was still in its seven-day wait. (3) The limit on approval requests was per account, so 2,000 fake accounts opened 6,000 requests: the mistake of the previous paragraph again. A limit per
 bank now protects the approver, at the price that a thief can use it up and make honest large payments ask again. (4) One malformed order, (5) one failed disk write or (6) one change of the refill was enough to stop a restart or make it reach a different state.
 
-Every one of these passed our earlier tests. The plain second version shared fault (2), because the same rule was misunderstood twice, and our tests only ever sent well-formed orders. The results in Section~\ref{sec:eval} do not change: the corrected library again made the same decision as the simulator on all 1,014,041 releases.
+Every one of these passed our earlier tests. The plain second version shared fault (2), because the same rule was misunderstood twice, and our tests only ever sent well-formed orders. The results in Section~\ref{sec:eval} do not change: the corrected library again made the same decision as the simulator on all 1,014,041 releases checked at that time.
 
 \subsection{Where the trust went}
 At 90 percent vouched, customers together held 850 hours of vouched money. The allowance lets a thief take about 8 in two days. Whoever can put a false key on real accounts therefore controls a hundred times more than the gate meters. In the worst simulated case, before the seven-day wait was added, the
@@ -390,7 +398,11 @@ applies it only to what cannot be vouched for.
 counts against the cap. We turn this around: evidence frees a payment from the cap, and lack of evidence puts it under the cap. That suits a bank, where the ledger that could give balance evidence is the thief's, and where honest customers without evidence must still be served. Syed et al.\ check customer intent and a spending reservation outside a compromised exchange, and hold what lacks evidence~\cite{iwap}. Kurz et al.\ require both authority and a shared cap for payments made by AI agents~\cite{kurz}. Mohammadi and
 Bindschaedler cap the irreversible effects of a fleet of agents~\cite{irrev}. In these, missing evidence stops an action. In ours it moves the action to the metered path.
 
-\textbf{Limits per receiver} are common inside banks. Indian banks cap what a customer may send to a newly added payee in the first day~\cite{hdfc,kotak}. A hostile bank can switch such a limit off. We place it at the network, add up over all senders of the bank, and count only money without evidence.
+\textbf{Limits per receiver} are not new. In December 2026 Brazil's central bank ruled that money a customer receives at night, at weekends or on holidays cannot be used for payments beyond R\$7,000 in total (R\$30,000 for firms) until the next working day, unless the bank has reviewed the customer~\cite{bcb639}. The receiving bank enforces it, for money from every sender. That is close to our rule, and against one hostile sender the honest receiving banks could enforce ours as well. The network's advantage is that it knows which money is vouched for, so that honest payments can pass. A patent application with a 2011 priority date describes a payment switch that checks a transfer against thresholds assigned to a sender, a receiver and a bank, with a list by which a bank can override them~\cite{panther}. In our setting the bank is the attacker and must not have such a list. Indian banks cap what a customer may send to a newly added payee in the first day~\cite{hdfc,kotak}. A hostile bank can switch such a limit off. We place it at the network, add up over all senders of the bank, and count only money without evidence.
+
+\textbf{Evidence that changes a limit} is in use as well. Since 2024, Pix payments from a device the customer has not registered are capped at about R\$200 each and R\$1,000 a day until the bank has validated it~\cite{pixdevice}. Weak evidence means a lower limit there, not a refusal, as in our gate. The bank itself judges the evidence, so it does not help when the bank is hostile.
+
+\textbf{Counting attackers.} In credit networks the loss is bounded by the credit that honest nodes extend to the attacker's, however many nodes the attacker adds~\cite{credit}. Theorem~\ref{th:recv} has the same shape: a sum over the few things the attacker cannot make up.
 
 \textbf{Banks.} Payment systems already cap what a participant may send. India's bill payment system declines payments once a participant's net debits pass a set cap~\cite{ndc}, and FedNow lets a participant or its provider set a net send limit~\cite{fednow}. The Indian cap exists for settlement risk and is meant to leave room for sudden growth, so it is not tuned against theft. It is the closest thing in service to our net limit rival, and a natural place to add evidence. Swift's Payment Controls sit in the network and can hold single payments that look unusual~\cite{swiftpc}, and its daily reports give banks a record that survives a break-in~\cite{swiftdvr}. So checking outside the bank is not new. The published description does not
 mention whether the money exists or the customer signed.
@@ -399,18 +411,20 @@ mention whether the money exists or the customer signed.
 
 \section{Limits}
 \begin{itemize}
-\item All traffic is invented and one bank is attacked at a time. Several hostile banks are covered by the proof and the small-world search only.
-\item The limit per receiver helps only as long as receiving accounts are scarce. We know one reported number, 127. A patient thief may collect more, and two hostile banks defeat it. Who pays whom in our traffic is invented too.
+\item Except in Section~\ref{sec:czech}, all traffic is invented and one bank is attacked at a time. Several hostile banks are covered by Theorem~\ref{th:bound} and the small-world search only.
+\item The gate limits one payment system. Cards, cash and other systems need their own limits.
+\item The gate must see every transfer that changes an account, also those inside one bank, which a payment network does not see today. Without them, money received inside the bank counts as unvouched. We did not study the load on a national network.
+\item The limit per receiver helps only as long as receiving accounts are scarce. We know one case, with 127 or 135 reported. A patient thief may collect more, and two hostile banks or an approved biller defeat it. Who pays whom in our traffic is invented too.
 \item The proof assumes final arrivals, honest keys and a correct gate. Lanes, refill growth and concurrency are tested, not proved.
-\item The approver in our simulation is never fooled and never tired.
+\item The approver in our simulation is never fooled and never tired. This flatters every method that sends large payments to one, ours included.
 \item Money spent by card or cash is invisible to the gate unless those networks report it. Until then a drained account can still look vouched for.
 \item The gate becomes a target and a single point of failure, and it sees who pays whom. We did not study privacy.
 \item The rules were designed and tested in one night, and a second look the same day found six faults in the code. There are surely more. Independent review is needed before anyone relies on them.
 \end{itemize}
 
 \section{Conclusion}
-A bank that has been taken over can say anything. It cannot make another bank's money arrive, and it cannot sign for its customers if their keys live elsewhere. Using those two facts to decide what must be metered limits a theft to a known amount and leaves customers with
-evidence untouched. When half the money can be vouched for, the promise is about 2 percent above the least that any gate seeing only this evidence must risk for the same prompt service. Progress beyond that will not come from a smarter limit. It comes from more evidence. The limit per receiver is a first example: it uses the fact that receiving accounts are scarce, and against 127 of them it brings the loss from 28.4 to 4.4 hours. What remains is to measure real banks, to keep receiving accounts scarce, and to guard the place where keys are registered.
+A bank that has been taken over can say anything. It cannot make another bank's money arrive, and it cannot sign for its customers if their keys live elsewhere. Using those two facts to decide what must be metered limits a theft on that payment system to a known amount and leaves customers with
+evidence untouched. Progress beyond that comes from more evidence. The limit per receiver is an example: it uses the fact that receiving accounts cost something, and against 127 of them it brings the simulated loss from 28.4 to 4.4 hours. The one real bank we could measure had too little vouched money for the gate to be worth it. What remains is to measure real banks, to keep receiving accounts scarce, and to guard the place where keys are registered.
 
 \subsection{Use of AI}
 AI tools did much of the work behind this draft, including ideas, code, experiments, literature search and text. An AI assistant carried out the second review in Section~\ref{sec:broke} and wrote its fixes and tests. It also proposed the limit per receiver, wrote its proof, code, tests and experiments, and edited this text. \textbf{[Author to complete before submission: which systems and versions were used
@@ -422,6 +436,7 @@ The library, proofs, simulator, raw results and the script for every figure are 
 \begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}
 \bibitem{bhav1} Vibes of India. Bhavnagar District Cooperative Bank: Rs 7.34 crore cyber heist, six arrested. July 2026.
 \bibitem{bhav2} DeshGujarat. Bhavnagar District Cooperative Bank suspends operations after Rs 7 crore cyber fraud. 11 March 2026.
+\bibitem{bhav3} DeshGujarat. Software hack at Bhavnagar co-op bank triggers Rs 7.34 crore fraud. 19 April 2026.
 \bibitem{mandiant} Google Threat Intelligence. M-Trends 2026. 2026.
 \bibitem{cas} CrowdStrike. LLM-assisted campaign against Apereo CAS demonstrates iterative AI capabilities. 7 December 2026.
 \bibitem{cosmos} Insurance Journal. Report on the theft at Cosmos Bank. 15 August 2018.
@@ -442,6 +457,12 @@ The library, proofs, simulator, raw results and the script for every figure are 
 \bibitem{rbwa} J. Cui, R. Zhu and H. Tang. Release-bound withdrawal authorization for Bitcoin custody. arXiv:2611.25231, 2026.
 \bibitem{hdfc} HDFC Bank. NEFT transfer limits. Help page, read December 2026.
 \bibitem{kotak} Kotak Mahindra Bank. What are transaction limits while sending money to the beneficiary? Help page, read December 2026.
+\bibitem{bcb639} Banco Central do Brasil. Resolu\c{c}\~{a}o BCB 639, 18 December 2026, Art.~2-C. Text read at LegisWeb.
+\bibitem{panther} Panther Payments. Method and system for facilitating person-to-person payments. US patent application 2024/0185208, priority date 3 May 2011. Abandoned.
+\bibitem{pixdevice} The Paypers. Brazil's central bank tightens Pix security on new devices. Read December 2026.
+\bibitem{tva} X. Yang, D. Wetherall and T. Anderson. A DoS-limiting network architecture. SIGCOMM, 2005.
+\bibitem{credit} P. Dandekar, A. Goel, R. Govindan and I. Post. Liquidity in credit networks: a little trust goes a long way. arXiv:1007.0515, 2010.
+\bibitem{berka} P. Berka. Financial data set, PKDD'99 Discovery Challenge. 1999. Copy read at github.com/jlacko/berka-dataset.
 \bibitem{kurz} W. Kurz, B. Alidemi and M. Schmidt. Accountable AI delegation in banking. arXiv:2611.27505, 2026.
 \bibitem{irrev} B. Mohammadi and L. Bindschaedler. The irreversibility budget. arXiv:2609.00275, 2026.
 \bibitem{ndc} NPCI. BBPS net debit cap limits for BBPOUs. Circular NPCI/2020-21/BBPS/006, 20 May 2020.

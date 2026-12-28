@@ -2,7 +2,8 @@
 S = every account the thief can sign for, at hostile banks (one shared model covers one or many hostile banks: C and r are their sums).
 Victim accounts have no thief signature, so everything taken from them is charged to the allowance.
 W = money on its way in that does not count yet: waiting after a key change, or still reversible.
-gain  = money that left S or victims to the outside, minus money that came in to S.
+inn   = settled money that came in to S from outside, plus vouched money that honest customers of a hostile bank sign over to S.
+gain  = money that left S or victims to the outside, minus inn.
 Claim: gain <= V0 + C + R(t), where V0 is the vouched balance S started with (the thief's own money)."""
 from z3 import *
 V,V0,W,out,inn,drawn,tok,C,R=Reals("V V0 W out inn drawn tok C R")
@@ -20,6 +21,8 @@ T={
 "unsigned payment to the thief at another hostile bank": And(x>0,x<=tok,V2==V+x,out2==out,drawn2==drawn+x,tok2==tok-x,inn2==inn,R2==R),
 "signed payment to the thief at another hostile bank": And(x>0,v>=0,u>=0,v+u==x,v<=V,u<=tok,V2==V-v+x,out2==out,drawn2==drawn+u,tok2==tok-u,inn2==inn,R2==R),
 "money arrives from outside": And(x>0,V2==V+x,inn2==inn+x,same((out2,out),(drawn2,drawn),(tok2,tok),(R2,R))),
+"an honest customer of the same bank signs a payment to the thief": And(x>0,v>=0,v<=x,V2==V+v,inn2==inn+v,same((out2,out),(drawn2,drawn),(tok2,tok),(R2,R))),
+"an honest customer signs a payment to the thief at another hostile bank": And(x>0,v>=0,u>=0,v+u==x,u<=tok,V2==V+x,inn2==inn+v,out2==out,drawn2==drawn+u,tok2==tok-u,R2==R),
 "signed transfer inside": And(x>0,v>=0,v<=V,v<=x,V2==V,same((out2,out),(inn2,inn),(drawn2,drawn),(tok2,tok),(R2,R))),
 "money goes out of date, is spent elsewhere, or the key is replaced": And(V2>=0,V2<=V,W2>=0,W2<=W,same((out2,out),(inn2,inn),(drawn2,drawn),(tok2,tok),(R2,R))),
 }
@@ -33,6 +36,7 @@ BAD={
 "BROKEN: money taken back after it counted": And(x>0,x<=inn,inn2==inn-x,V2==V,W2==W,same((out2,out),(drawn2,drawn),(tok2,tok),(R2,R))),
 "BROKEN: vouched balance not reduced": And(x>0,v>=0,u>=0,v+u==x,v<=V,u<=tok,V2==V,out2==out+x,drawn2==drawn+u,tok2==tok-u,inn2==inn,R2==R),
 "BROKEN: unvouched inside transfer creates vouched money": And(x>0,V2==V+x,same((out2,out),(inn2,inn),(drawn2,drawn),(tok2,tok),(R2,R))),
+"BROKEN: vouched money from honest customers is not counted as money in": And(x>0,v>0,v<=x,V2==V+v,same((out2,out),(inn2,inn),(drawn2,drawn),(tok2,tok),(R2,R))),
 "BROKEN: allowance not charged": And(x>0,out2==out+x,same((V2,V),(inn2,inn),(drawn2,drawn),(tok2,tok),(R2,R))),
 }
 BAD={n:(t if 'W2' in str(t) else And(t,W2==W)) for n,t in BAD.items()}

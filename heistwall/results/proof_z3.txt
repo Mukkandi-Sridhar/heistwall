@@ -11,6 +11,10 @@ PASS signed payment to the thief at another hostile bank
 PASS signed payment to the thief at another hostile bank (rule can actually happen)
 PASS money arrives from outside
 PASS money arrives from outside (rule can actually happen)
+PASS an honest customer of the same bank signs a payment to the thief
+PASS an honest customer of the same bank signs a payment to the thief (rule can actually happen)
+PASS an honest customer signs a payment to the thief at another hostile bank
+PASS an honest customer signs a payment to the thief at another hostile bank (rule can actually happen)
 PASS signed transfer inside
 PASS signed transfer inside (rule can actually happen)
 PASS money goes out of date, is spent elsewhere, or the key is replaced
@@ -25,6 +29,7 @@ PASS bound follows
 PASS BROKEN: money taken back after it counted is caught
 PASS BROKEN: vouched balance not reduced is caught
 PASS BROKEN: unvouched inside transfer creates vouched money is caught
+PASS BROKEN: vouched money from honest customers is not counted as money in is caught
 PASS BROKEN: allowance not charged is caught
 ALL AS EXPECTED
 PASS start state
@@ -45,6 +50,17 @@ PASS BROKEN: payments do not hold their share while they wait is caught
 PASS BROKEN: a payment leaves with more than it held is caught
 PASS BROKEN: used money is given back is caught
 PASS BROKEN: a new limit starts full is caught
+PASS vouched part: start state
+PASS vouched part: signed exit
+PASS vouched part: unvouched exit
+PASS vouched part: money arrives
+PASS vouched part: money arrives but does not count yet
+PASS vouched part: it starts to count
+PASS vouched part: it is taken back before it counts
+PASS vouched part: an honest customer signs a payment to the thief
+PASS vouched part: money goes out of date or the key is replaced
+PASS vouched part follows
+PASS several hostile banks: an unvouched payment to the thief at another guarded bank breaks this
 PASS adding one more receiver
 PASS claim 2 follows
 PASS two hostile banks: the receivers' bound alone is NOT claimed

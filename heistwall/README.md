@@ -43,12 +43,13 @@ Loss in a two-day theft, in hours of the bank's normal payment flow, against the
 
 - The loss limit is proved, checked by machine, and held in every simulated run.
 - Vouched payments were never delayed during a theft.
-- At 50 percent, the promise is about 2 percent above the least that any gate seeing the same evidence must risk.
+- **On real records the news is not good so far.** In the only real records we could test, a Czech bank from 1993 to 1998, at most 30.6 percent of the money sent to other banks could have been vouched for. That is below the roughly 37 percent where the gate starts to be worth it. See `bench/real_czech.py`.
 
 ## What it does not do
 - **It does not remove trust. It moves it** to whoever registers customer keys. Guard that place.
+- It guards one payment system. Money that leaves by card, cash or another system is outside the limit.
 - It slows a theft and buys time. Someone still has to notice.
-- Below about 37 percent vouched it is hardly worth it. We do not know the share for any real bank.
+- Below about 37 percent vouched it is hardly worth it. No modern bank has been measured.
 - Against a simple thief with a few accounts, a limit per account does better. Use both.
 - Customers with no evidence wait during an attack. With the tightest receiver limits, 1.6 percent of their payments are also late in quiet weeks.
 - The receiver rule is worth as much as receiving accounts are scarce. Two hostile banks defeat it, and so does a thief who can cash out through approved billers.

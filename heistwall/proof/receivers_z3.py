@@ -1,7 +1,8 @@
 """The second bound. One hostile bank; the thief gains only what reaches receivers they control (money sent to innocent people is covered by the first bound).
 For one receiver M:  G = unvouched money M got,  H = what payments on their way to M hold,  L = what is left of M's limit,  Q = its refill so far.
 Claim 1: G <= c + Q, for any amounts and any order of events.  Claim 2: with several receivers, the thief's gain is at most
-V0 + min(shared allowance and its refill, sum over the thief's receivers of c + Q). Claim 2 uses the first bound (bound_z3.py) for the vouched part."""
+V0 + min(shared allowance and its refill, sum over the thief's receivers of c + Q). The step in between, also proved here: with one hostile bank,
+vouched money that left S, minus money that came in, never passes V0. With several hostile banks this fails, because an unvouched payment to a guarded bank becomes vouched there."""
 from z3 import *
 G,H,L,Q,c,G2,H2,L2,Q2,c2,x,u,dt=Reals("G H L Q c G2 H2 L2 Q2 c2 x u dt")
 inv=lambda G,H,L,Q,c: And(G>=0,H>=0,L>=0,L<=c,Q>=0,G+H+L<=c+Q)
@@ -31,9 +32,25 @@ for n,t in T.items():
     show(n,valid(Implies(And(I,t),I2)),True); s=Solver(); s.add(I,t); show(n+" (can happen)",s.check()==sat,True)
 show("claim 1 follows",valid(Implies(I,G<=c+Q)),True)
 for n,t in BAD.items(): show(n+" is caught",valid(Implies(And(I,t),I2)),False)
+# the vouched part. V vouched balance of S, W on its way, O vouched money that left S to outside, N money that came in (as inn in bound_z3.py), S0 the start. Unvouched payments touch none of these.
+V,W,O,N,S0,V2,W2,O2,N2,y,v=Reals("V W O N S0 V2 W2 O2 N2 y v"); J=lambda V,W,O,N: And(V>=0,W>=0,V+W+O-N<=S0); J1,J2=J(V,W,O,N),J(V2,W2,O2,N2)
+P={
+"signed exit":And(y>=0,y<=V,V2==V-y,O2==O+y,W2==W,N2==N),
+"unvouched exit":And(V2==V,W2==W,O2==O,N2==N),
+"money arrives":And(y>0,V2==V+y,N2==N+y,W2==W,O2==O),
+"money arrives but does not count yet":And(y>0,W2==W+y,N2==N+y,V2==V,O2==O),
+"it starts to count":And(y>0,y<=W,W2==W-y,V2==V+y,O2==O,N2==N),
+"it is taken back before it counts":And(y>0,y<=W,W2==W-y,N2==N-y,V2==V,O2==O),
+"an honest customer signs a payment to the thief":And(y>=0,V2==V+y,N2==N+y,W2==W,O2==O),
+"money goes out of date or the key is replaced":And(V2>=0,V2<=V,W2>=0,W2<=W,O2==O,N2==N),
+}
+show("vouched part: start state",valid(Implies(And(V==S0,S0>=0,W==0,O==0,N==0),J1)),True)
+for n,t in P.items(): show("vouched part: "+n,valid(Implies(And(J1,t),J2)),True)
+show("vouched part follows",valid(Implies(J1,O-N<=S0)),True)
+show("several hostile banks: an unvouched payment to the thief at another guarded bank breaks this",valid(Implies(And(J1,y>0,V2==V+y,W2==W,O2==O,N2==N),J2)),False)
 # claim 2: gain = vouched part + unvouched part to the thief's receivers. drawn counts unvouched money to everybody. Sums over receivers are added one at a time, so one step shows any number.
 gain,V0,vp,up,drawn,C,R,B,b,g=Reals("gain V0 vp up drawn C R B b g")
 show("adding one more receiver",valid(Implies(And(up<=B,g<=b),up+g<=B+b)),True)
-show("claim 2 follows",valid(Implies(And(gain==vp+up,vp<=V0,up<=drawn,drawn<=C+R,up<=B),gain<=V0+If(C+R<B,C+R,B))),True)
+show("claim 2 follows",valid(Implies(And(J1,S0==V0,vp<=O-N,gain==vp+up,up<=drawn,drawn<=C+R,up<=B),gain<=V0+If(C+R<B,C+R,B))),True)
 show("two hostile banks: the receivers' bound alone is NOT claimed",valid(Implies(And(gain==vp+up,vp<=V0+drawn,drawn<=C+R,up<=B),gain<=V0+B)),False)
 print("ALL AS EXPECTED" if ok else "PROBLEM"); raise SystemExit(not ok)

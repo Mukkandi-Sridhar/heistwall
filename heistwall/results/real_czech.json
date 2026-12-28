@@ -1,0 +1,16 @@
+{
+ "file sha256": "75ab2f39df9d79d79c5c900de90ddd28248b689f214598ac9fa2ff0f574a70d2",
+ "accounts with transfers": 3712,
+ "payments counted": 208283,
+ "money sent": 672637786.3,
+ "funded share": 0.30595525198195367,
+ "funded share, 90 day life": 0.30595525198195367,
+ "funded share, payments before arrivals on the same day": 0.30595525198195367,
+ "funded share, 1998 only": 0.3014775313817095,
+ "funded share, second count without expiry": 0.30595525198195367,
+ "accounts ever paid from another bank": 1606,
+ "their part of money sent": 0.30595525198195367,
+ "transfers to other banks, part of all money out": 0.2219691432546553,
+ "cash, part of all money in": 0.7493547469657087,
+ "cash, part of all money out": 0.7720346605715015
+}

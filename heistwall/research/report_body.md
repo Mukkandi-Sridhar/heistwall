@@ -36,12 +36,14 @@ header-includes: |
 | 90% | 52.2 hours | 7.7 hours | 6.8 times |
 
 - The loss has a proved upper limit. A machine checked the proof, and the limit held in every run of the final design.
-- **A second rule, added the same day, helps most.** A hacked bank can invent senders but not receiving accounts at other banks. So each receiver may get only a little unvouched money. If the thief has 127 receiving accounts, as reported in Bhavnagar, the loss at 50 percent falls from 28.4 to 4.4 hours. The plain limit loses 52.3, or 6.3 if it gets the same rule.
+- **A second rule, added the same day, helps most.** A hacked bank can invent senders but not receiving accounts at other banks. So each receiver may get only a little unvouched money. If the thief has 127 receiving accounts, as one report says of Bhavnagar (another says 135), the loss at 50 percent falls from 28.4 to 4.4 hours. The plain limit loses 52.3, or 6.3 if it gets the same rule.
 - Vouched payments were never delayed, even during a theft.
 - The gain is for the worst case, a fast theft. Against a slow, patient thief it nearly disappears at 50 percent: 11.7 hours against 12.6.
 - There is a **floor**. If a system serves customers who cannot prove anything, a thief who looks the same can take as much as they normally send. At 50 percent the floor is 29.4 hours and our promise is 30.0. A cleverer limit cannot help much. More evidence can.
 
-**How far to trust it.** Trust the logic and the code more than the numbers. Every payment in the experiments is invented. We do not know what share of a real bank's money could be vouched for, and that decides how useful this is. Nobody outside has reviewed the work.
+**How far to trust it.** Trust the logic and the code more than the numbers. Every payment in the experiments is invented. The share of a real bank's money that could be vouched for decides how useful this is. In the only real records we could test, a Czech bank from 1993 to 1998, at most 30.6 percent of the money sent to other banks could have been vouched for. That is below the roughly 37 percent where the gate starts to be worth it. See `bench/real_czech.py`. A modern bank may do better or worse; we have not measured one. An AI system reviewed the work on 28 December (`research/17-outside-review.md`). No human expert has.
+
+**What it does not cover.** The gate limits one payment system. Money that leaves by card, cash machine, cheque or another system is outside the promise. Most of the Cosmos money left as cash.
 
 **What failed.** Two of eight tests fixed in advance failed. Nine attacks broke the first design, and a later review found six more faults in the code. One repair looked excellent and was worthless. A simpler rival beats us against a simple thief.
 
@@ -208,17 +210,17 @@ Add the two and you have the promise. The formal version is in the paper.
 | The outside approver is not fooled | Each wrong yes adds that payment to the loss |
 | Card and cash spending is reported, or is recent | An account that was emptied by card can still send its old vouched amount |
 
-## The floor: why nobody can do much better
+## The floor: what a gate must risk
 
 Think of a thousand customers with no proof who together send Rs 10 lakh on a normal Monday. A useful system lets those payments through. Now a thief controls the bank. The thief throws those payments away and sends their own, with the same amounts and times and the same missing proof. The system sees nothing different, so it lets them through. The thief has Rs 10 lakh.
 
-No rule avoids this. The system can make such customers wait, or find better evidence.
+No rule avoids this if it sees no difference at all. The system can make such customers wait, or find better evidence. This follows directly from what we assume, so it is an observation, not a deep result.
 
 {{FLOOR}}
 
 At 50 percent, our promise is about 2 percent above the floor. At 97 percent the gap is larger, because a thin stream of payments is uneven and needs relatively more room.
 
-**One condition.** The floor assumes that stolen payments look like honest ones *in every way the system can see*, including who receives them. Our gate does not judge receivers. A system that did would have more evidence and might go below this floor. We have not tested that.
+**One condition.** The floor assumes that stolen payments look like honest ones *in every way the system can see*, including who receives them. The limit per receiver uses exactly this gap: a thief with few receiving accounts does not look like honest customers, and the loss falls far below the floor.
 
 # 7. The code
 
@@ -475,7 +477,7 @@ We wrote these down before any experiment and did not move them.
 - **Bridge security lessons** (Ahmadvand and others, November 2026). States the loss of a rate limit as a starting size plus rate times time. Our promise has the same form, but only for what cannot be vouched for.
 - **Brazil's rule of 2025.** A cap of R$15,000 per payment for institutions that connect through a provider, with an exemption for those that, among other things, keep their keys to themselves and check payments before signing. The same bargain: better evidence earns freedom.
 
-**What may be claimed:** a new combination with a proved limit, and a floor that shows how close it is to the best possible with this evidence. **What may not be claimed:** the first rate limit, the first check outside a bank, or "never existed before". We made about 30 searches and may have missed something.
+**What may be claimed:** a new combination with a proved limit, in which a hostile bank can neither set nor lift the limits. **What may not be claimed:** the first rate limit, the first check outside a bank, the first limit per receiver, or "never existed before". Brazil's Resolution 639 of 18 December 2026 limits how fast newly received money can be used, and a patent application with a 2011 priority date has thresholds assigned to a receiver. Our own searches missed both; an outside review found them.
 
 # 14. How it could be used for real
 
@@ -558,7 +560,7 @@ In our tests the best refill was 1.0 to 1.25 times the bank's normal unvouched f
 
 # 16. What to research next
 
-1. **Measure the vouched share** at one real institution. Without it, more simulation adds little.
+1. **Measure the vouched share** at one modern institution. The old Czech bank gave 30.6 percent, too little. Without a better figure, more simulation adds little.
 2. **More evidence about receivers.** A limit per receiver already goes below the floor when receivers are few. Next: how many accounts can a patient thief collect, and does the age of an account or an earlier payment help when the thief prepares for months?
 3. **Key registration.** Compare designs by asking how many false keys a hacked bank can create before somebody notices.
 4. **Both limits together.** Join HeistWall with a limit per account and tune them as one. We tested them apart.

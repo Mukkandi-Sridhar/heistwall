@@ -17,6 +17,8 @@
 5. Send the proposal to possible data partners. Its last page is written to be sent alone.
 
 ## Where to submit
+**My advice since 28 December: skip USENIX in January and aim for ACM CCS 2027, cycle 2.** Abstract 12 April, paper 19 April 2027 (https://www.sigsac.org/ccs/CCS2027/cfp.html, read 28 December 2026). The first real records gave 30.6 percent, too little to support the main claim. Use the time to find modern payment data.
+
 **USENIX Security '27, cycle 2.** Register by **19 January 2027**, submit by **26 January 2027**, answer on 6 May. From the call for papers, read 25 December 2026; check again before you submit: https://www.usenix.org/conference/usenixsecurity27/call-for-papers
 - At most 13 pages of main text, in their LaTeX template. Ours is in another format and must be moved.
 - No author name in the paper or in the code link. They recommend https://anonymous.4open.science

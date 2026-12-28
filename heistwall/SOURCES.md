@@ -72,3 +72,11 @@
 | 66 | https://hdfcbank.com/personal/pay/money-transfer/national-electronics-funds-transfer/limits | Limit on payments to a new payee in the first 24 hours | opened | cited in the paper |
 | 67 | https://www.kotak.com/en/help-center/bill-payment-and-recharge/manage-beneficiaries/what-are-transaction-limits-while-sending-money-to-the-beneficiary.html | The same at Kotak | opened | cited in the paper |
 | 68 | https://github.com/InjectiveLabs/sdk-go/blob/master/proto/injective/exchange/v2/exchange.proto | Injective outflow guard: caps net value leaving over a rolling 24 hours, off by default (default set in `chain/exchange/types/v2/outflow_guard_params.go`) | opened (these definitions only, not the enforcing code) | prior work |
+| 69 | https://www.legisweb.com.br/legislacao/?id=506615 | Brazil Resolution BCB 639, Art. 2-C: limits use of money received at night, weekends, holidays | opened (legal reprint, not the central bank's own page) | prior work |
+| 70 | https://patents.google.com/patent/US20240185208A1/en | Panther Payments: switch with thresholds assigned to sender, receiver, bank; bank white list | opened in part (description passages; claims not read) | prior work |
+| 71 | https://deshgujarat.com/2026/04/19/software-hack-at-bhavnagar-co-op-bank-triggers-rs-7-34-crore-fraud-ahmedabad-woman-among-4-held/ | Bhavnagar: 135 receiving accounts, 42 more linked | opened | case |
+| 72 | https://thepaypers.com/regulations/news/brazils-central-bank-tightens-pix-security-on-new-devices | Pix from an unregistered device: BRL 200 each, 1,000 a day | opened | prior work |
+| 73 | https://conferences.sigcomm.org/sigcomm/2005/paper-YanWet.pdf | TVA: queue per destination when source addresses cannot be trusted | opened in part | prior work |
+| 74 | https://arxiv.org/pdf/1007.0515 | Credit networks: loss bounded by credit given to the attacker, however many nodes | opened in part (introduction) | prior work |
+| 75 | https://github.com/jlacko/berka-dataset | Czech bank records, PKDD'99; no licence stated, data not copied here | downloaded, format description read | real data |
+| 76 | https://www.sigsac.org/ccs/CCS2027/cfp.html | ACM CCS 2027 cycle 2: abstract 12 April, paper 19 April 2027 | opened (dates only) | venue |
